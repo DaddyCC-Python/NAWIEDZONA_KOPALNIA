@@ -1,3 +1,9 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Postac
+
+@admin.register(Postac)
+class PostacAdmin(admin.ModelAdmin):
+    list_display = ["imie", "hp", "sila"]
+    list_editable = ["hp", "sila"]
+
