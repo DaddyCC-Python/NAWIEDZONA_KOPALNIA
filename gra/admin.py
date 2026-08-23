@@ -15,7 +15,7 @@ def zwieksz_sile(modeladmin, request, queryset):
 
 @admin.register(Postac)
 class PostacAdmin(admin.ModelAdmin):
-    list_display = ["imie", "hp", "sila"]
+    list_display = ["imie", "hp", "sila", "autor"]
     list_editable = ["hp", "sila"]
     search_fields = ["imie"]
     list_filter =["hp"]
@@ -27,6 +27,9 @@ class PostacAdmin(admin.ModelAdmin):
         ("Statystyki", {
             "fields": ["hp", "sila"],
             "classes": ["collapse"]
+         }),
+         ("Autor", {
+             "fields":["autor"]
          })
     ]
     actions = [ulecz_postacie, zwieksz_sile]
@@ -36,5 +39,8 @@ class PostacAdmin(admin.ModelAdmin):
             obj.hp = 100
         else:
             obj.sila +=1
-        print(f"Użytkownik {request.user.username} dokonał zmiany postaci {obj.imie}.")
+        print(f"(Użytkownik {request.user.username} dokonał zmian w postaci {obj.imie} której autorem jest {obj.autor}")
         obj.save()
+
+        
+    
