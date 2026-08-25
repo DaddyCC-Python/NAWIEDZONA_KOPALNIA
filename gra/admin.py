@@ -31,6 +31,8 @@ class PostacAdmin(admin.ModelAdmin):
          ("Autor", {
              "fields":["autor"]
          })
+        ("Umiejętności", {
+            "fields":["umiejetnosci"]
     ]
     actions = [ulecz_postacie, zwieksz_sile]
 
