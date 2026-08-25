@@ -30,23 +30,27 @@ class PostacAdmin(admin.ModelAdmin):
          }),
          ("Autor", {
              "fields":["autor"]
-         })
-        ("Umiejętności", {
+         }),
+        ("Umiejętności",{ 
             "fields":["umiejetnosci"]
+        })
     ]
     actions = [ulecz_postacie, zwieksz_sile]
 
+    def save_model(self, request, obj, form, change):
+            if not change:
+                obj.hp = 100
+            else:
+                obj.sila +=1
+            print(f"(Użytkownik {request.user.username} dokonał zmian w postaci {obj.imie} której autorem jest {obj.autor}")
+            obj.save()
+
 @admin.register(Umiejetnosc)
 class UmiejetnoscAdmin(admin.ModelAdmin):
-    pass
+    list_display= ["nazwa", "opis"]
+    list_editable=["opis"]
 
-    def save_model(self, request, obj, form, change):
-        if not change:
-            obj.hp = 100
-        else:
-            obj.sila +=1
-        print(f"(Użytkownik {request.user.username} dokonał zmian w postaci {obj.imie} której autorem jest {obj.autor}")
-        obj.save()
+    
 
         
     

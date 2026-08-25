@@ -3,7 +3,10 @@ from django.contrib.auth.models import User
 
 class Umiejetnosc(models.Model):
     nazwa = models.CharField(max_length=100)
-
+    opis = models.CharField(
+    max_length=150,
+    blank=True                      #przy CharField lepiej stosować blank = True, a null zostawić False 
+    )
 class Postac(models.Model):
     imie = models.CharField(max_length=30)
     hp = models.IntegerField(default=100)
