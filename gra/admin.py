@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db.models import F
 
-from .models import Postac
+from .models import Postac,Umiejetnosc
 
 @admin.action(description="Ulecz wybrane postacie")
 def ulecz_postacie(modeladmin, request, queryset):
@@ -33,6 +33,10 @@ class PostacAdmin(admin.ModelAdmin):
          })
     ]
     actions = [ulecz_postacie, zwieksz_sile]
+
+@admin.register(Umiejetnosc)
+class UmiejetnoscAdmin(admin.ModelAdmin):
+    pass
 
     def save_model(self, request, obj, form, change):
         if not change:
