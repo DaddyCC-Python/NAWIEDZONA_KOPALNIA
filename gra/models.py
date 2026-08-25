@@ -1,6 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+class Umiejetnosc(models.Model):
+    nazwa = models.CharField(max_length=100)
+
 class Postac(models.Model):
     imie = models.CharField(max_length=30)
     hp = models.IntegerField(default=100)
@@ -13,6 +16,7 @@ class Postac(models.Model):
     blank= True,
     related_name="postacie"
 )
-
+    umiejetnosci = models.ManyToManyField(Umiejetnosci)
+    
     def __str__(self):
         return self.imie 
