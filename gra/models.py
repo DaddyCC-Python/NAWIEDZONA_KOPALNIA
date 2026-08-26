@@ -7,6 +7,9 @@ class Umiejetnosc(models.Model):
     max_length=150,
     blank=True                      #przy CharField lepiej stosować blank = True, a null zostawić False 
     )
+    def __str__(self):
+        return self.nazwa
+    
 class Postac(models.Model):
     imie = models.CharField(max_length=30)
     hp = models.IntegerField(default=100)
