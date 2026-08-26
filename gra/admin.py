@@ -20,6 +20,7 @@ class PostacAdmin(admin.ModelAdmin):
     search_fields = ["imie"]
     list_filter =["hp"]
     ordering = ["imie"]
+    filter_horizontal=["umiejetnosci"]
     fieldsets = [
         ("Podstawowe informacje", {
             "fields": ["imie"]
