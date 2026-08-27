@@ -22,7 +22,10 @@ class Postac(models.Model):
     blank= True,
     related_name="postacie"
 )
-    umiejetnosci = models.ManyToManyField(Umiejetnosc)
+    umiejetnosci = models.ManyToManyField(
+        Umiejetnosc,
+        related_name="postacie"
+    )
     
     def __str__(self):
         return self.imie 
