@@ -15,7 +15,7 @@ def zwieksz_sile(modeladmin, request, queryset):
 
 @admin.register(Postac)
 class PostacAdmin(admin.ModelAdmin):
-    list_display = ["imie", "hp", "sila", "autor"]
+    list_display = ["imie", "hp", "sila", "autor", "pokaz_umiejetnosci"]
     list_editable = ["hp", "sila"]
     search_fields = ["imie"]
     list_filter =["hp"]
@@ -45,6 +45,9 @@ class PostacAdmin(admin.ModelAdmin):
                 obj.sila +=1
             print(f"(Użytkownik {request.user.username} dokonał zmian w postaci {obj.imie} której autorem jest {obj.autor}")
             obj.save()
+
+    def pokaz_umiejetnosci(self,obj):
+         return ", ".join(umiejetnosc.nazwa for umiejetnosc in obj.umiejetnosci.all())
 
 @admin.register(Umiejetnosc)
 class UmiejetnoscAdmin(admin.ModelAdmin):
