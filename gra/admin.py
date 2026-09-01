@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db.models import F
 
-from .models import Postac,Umiejetnosc
+from .models import Postac,Umiejetnosc, PostacUmiejetnosc
 
 @admin.action(description="Ulecz wybrane postacie")
 def ulecz_postacie(modeladmin, request, queryset):
@@ -12,15 +12,18 @@ def zwieksz_sile(modeladmin, request, queryset):
     queryset.update(sila=F('sila')+10)
 
 
+class PostacUmiejetnoscInline(admin.TabularInline):
+    model = PostacUmiejetnosc
 
 @admin.register(Postac)
 class PostacAdmin(admin.ModelAdmin):
+    inlines = [PostacUmiejetnoscInline]
     list_display = ["imie", "hp", "sila", "autor", "pokaz_umiejetnosci"]
     list_editable = ["hp", "sila"]
     search_fields = ["imie"]
     list_filter =["hp"]
     ordering = ["imie"]
-    filter_horizontal=["umiejetnosci"]
+    
     fieldsets = [
         ("Podstawowe informacje", {
             "fields": ["imie"]
@@ -31,10 +34,7 @@ class PostacAdmin(admin.ModelAdmin):
          }),
          ("Autor", {
              "fields":["autor"]
-         }),
-        ("Umiejętności",{ 
-            "fields":["umiejetnosci"]
-        })
+         })
     ]
     actions = [ulecz_postacie, zwieksz_sile]
 

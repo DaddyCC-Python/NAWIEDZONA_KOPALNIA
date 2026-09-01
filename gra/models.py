@@ -24,8 +24,16 @@ class Postac(models.Model):
 )
     umiejetnosci = models.ManyToManyField(
         Umiejetnosc,
-        related_name="postacie"
+        related_name="postacie",
+        blank=True,
+        through="PostacUmiejetnosc"
     )
     
     def __str__(self):
         return self.imie 
+
+class PostacUmiejetnosc(models.Model):
+
+    postac = models.ForeignKey(Postac, on_delete=models.CASCADE)
+    umiejetnosc = models.ForeignKey(Umiejetnosc, on_delete=models.CASCADE)
+    poziom = models.IntegerField(default=1)
