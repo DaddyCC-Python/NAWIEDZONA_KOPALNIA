@@ -9,8 +9,17 @@ def index(request):
     return HttpResponse("Cześć Himmel!")
 
 def stworz_postac(request):
-    formularz = PostacForm()
-
+    
+    if request.method == "GET":
+        formularz = PostacForm()
+        
+    elif request.method == "POST":
+        formularz = PostacForm(request.POST)
+        if formularz.is_valid():
+            formularz.save()
+            
     return render(request, "stworz_postac.html", {
+
         "formularz": formularz
+
     })
