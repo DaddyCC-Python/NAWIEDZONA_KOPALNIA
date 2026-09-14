@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from .forms import PostacForm
 
 def home(request):
@@ -17,6 +17,7 @@ def stworz_postac(request):
         formularz = PostacForm(request.POST)
         if formularz.is_valid():
             formularz.save()
+            return redirect("home")
             
     return render(request, "stworz_postac.html", {
 
