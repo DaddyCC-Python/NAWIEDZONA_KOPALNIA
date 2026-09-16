@@ -3,12 +3,6 @@ from django.shortcuts import render,redirect
 from .forms import PostacForm
 from django.contrib.auth.decorators import login_required
 
-def home(request):
-    return render(request, "home.html")
-
-def index(request):
-    return HttpResponse("Cześć Himmel!")
-
 @login_required
 def stworz_postac(request):
     
