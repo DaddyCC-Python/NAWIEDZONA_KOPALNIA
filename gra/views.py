@@ -28,3 +28,10 @@ def stworz_postac(request):
         "formularz": formularz
 
     })
+    
+@login_required
+def moje_postacie(request):
+    postacie = request.user.postacie.all()
+    return render(request, "moje_postacie.html",{
+    "postacie": postacie
+    })
