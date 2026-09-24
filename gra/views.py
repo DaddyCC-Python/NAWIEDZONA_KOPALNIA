@@ -16,7 +16,7 @@ def stworz_postac(request):
             return redirect("mp")
     else:
         formularz = PostacForm()
-        
+
     return render(request, "stworz_postac.html", {
 
         "formularz": formularz
@@ -36,8 +36,19 @@ def logowanie(request):
         formularz = LoginForm(request.POST)
 
         if formularz.is_valid():
-            pass
+            username = formularz.cleaned_data["username"]
+            password = formularz.cleaned_data["password"]
+            uzytkownik = authenticate(
+                request,
+                username=username,
+                password=password
+            )
 
+            if uzytkownik:
+                login(request, uzytkownik)
+                return redirect("mp")
+            else:
+                pass
     else:
         formularz = LoginForm()
 
