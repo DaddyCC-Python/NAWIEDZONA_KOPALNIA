@@ -48,7 +48,7 @@ def logowanie(request):
                 login(request, uzytkownik)
                 return redirect("mp")
             else:
-                pass
+                formularz.add_error(None, "Błąd logowania.")
     else:
         formularz = LoginForm()
 
