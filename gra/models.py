@@ -13,7 +13,8 @@ class Umiejetnosc(models.Model):
 class Postac(models.Model):
     imie = models.CharField(max_length=30)
     hp = models.IntegerField(default=100)
-    sila = models.IntegerField(default=10)
+    sila = models.IntegerField(default=15)
+    przymiot = models.CharField(max_length=50)
 
     autor = models.ForeignKey(
     User,
