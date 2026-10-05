@@ -16,7 +16,7 @@ class Postac(models.Model):
     sila = models.IntegerField(default=15)
     przymiot = models.CharField(max_length=50)
 
-    autor = models.ForeignKey(
+    gracz = models.ForeignKey(
     User,
     on_delete=models.CASCADE,
     null = True,
