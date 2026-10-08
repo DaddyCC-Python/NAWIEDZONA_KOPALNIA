@@ -18,7 +18,7 @@ class PostacUmiejetnoscInline(admin.TabularInline):
 @admin.register(Postac)
 class PostacAdmin(admin.ModelAdmin):
     inlines = [PostacUmiejetnoscInline]
-    list_display = ["imie", "hp", "sila", "autor", "pokaz_umiejetnosci"]
+    list_display = ["imie", "hp", "sila", "gracz", "pokaz_umiejetnosci"]
     list_editable = ["hp", "sila"]
     search_fields = ["imie"]
     list_filter =["hp"]
@@ -32,19 +32,11 @@ class PostacAdmin(admin.ModelAdmin):
             "fields": ["hp", "sila"],
             "classes": ["collapse"]
          }),
-         ("Autor", {
-             "fields":["autor"]
+         ("Gracz", {
+             "fields":["gracz"]
          })
     ]
     actions = [ulecz_postacie, zwieksz_sile]
-
-    def save_model(self, request, obj, form, change):
-            if not change:
-                obj.hp = 100
-            else:
-                obj.sila +=1
-            print(f"(Użytkownik {request.user.username} dokonał zmian w postaci {obj.imie} której autorem jest {obj.autor}")
-            obj.save()
 
     def pokaz_umiejetnosci(self,obj):
          return ", ".join(umiejetnosc.nazwa for umiejetnosc in obj.umiejetnosci.all())

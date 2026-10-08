@@ -5,8 +5,7 @@ class Umiejetnosc(models.Model):
     nazwa = models.CharField(max_length=100)
     opis = models.CharField(
     max_length=150,
-    blank=True                      #przy CharField lepiej stosować blank = True, a null zostawić False 
-    )
+    blank=True)                      
     def __str__(self):
         return self.nazwa
     
@@ -14,7 +13,7 @@ class Postac(models.Model):
     imie = models.CharField(max_length=30)
     hp = models.IntegerField(default=100)
     sila = models.IntegerField(default=15)
-    przymiot = models.CharField(max_length=50)
+    przymiot = models.CharField(max_length=50, null=True, blank=True)
 
     gracz = models.ForeignKey(
     User,

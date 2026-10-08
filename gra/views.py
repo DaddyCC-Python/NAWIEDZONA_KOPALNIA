@@ -1,30 +1,12 @@
-from django.http import HttpResponse
+
 from django.shortcuts import render,redirect
-from .forms import PostacForm, LoginForm
+from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 
-@login_required
-def stworz_postac(request):
-    
-    if request.method == "POST":
-        formularz = PostacForm(request.POST)
-        if formularz.is_valid():
-            postac=formularz.save(commit=False)
-            postac.autor=request.user
-            formularz.save()
-            return redirect("mp")
-    else:
-        formularz = PostacForm()
-
-    return render(request, "stworz_postac.html", {
-
-        "formularz": formularz
-
-    })
     
 @login_required
-def moje_postacie(request):
+def moje_postacie(request):   # do zmiany 
     postacie = request.user.postacie.all()
     return render(request, "moje_postacie.html",{
     "postacie": postacie
@@ -46,7 +28,7 @@ def logowanie(request):
 
             if uzytkownik:
                 login(request, uzytkownik)
-                return redirect("mp")
+                return redirect("mp")           # do zmiany 
             else:
                 formularz.add_error(None, "Błąd logowania.")
     else:
