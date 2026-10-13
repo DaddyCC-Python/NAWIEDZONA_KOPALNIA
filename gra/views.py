@@ -6,7 +6,7 @@ from django.contrib.auth import authenticate, login
 
     
 @login_required
-def moje_postacie(request):
+def twoja_postac(request):
     postac = request.user.postacie.first()
 
     if postac:
@@ -14,7 +14,7 @@ def moje_postacie(request):
             "postac": postac
         })
 
-    return render(request, "wybierz_postac.html")
+    return redirect("wybierz_postac")
 
 def logowanie(request):
 
@@ -32,7 +32,7 @@ def logowanie(request):
 
             if uzytkownik:
                 login(request, uzytkownik)
-                return redirect("mp")           # do zmiany 
+                return redirect("twoja_postac")  
             else:
                 formularz.add_error(None, "Błąd logowania.")
     else:
@@ -51,7 +51,7 @@ def wybierz_postac(request):
         poprzednie_postacie.update(gracz=None)
         postac.gracz = request.user
         postac.save()
-        return redirect("mp")
+        return redirect("twoja_postac")
     postacie = Postac.objects.all()
     return render(request, "wybierz_postac.html", {
         "postacie": postacie
