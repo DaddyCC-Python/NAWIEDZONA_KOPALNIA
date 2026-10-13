@@ -47,12 +47,12 @@ def wybierz_postac(request):
     if request.method == "POST":
         postac_id = request.POST.get("postac_id")
         postac = Postac.objects.get(id=postac_id)
+        poprzednie_postacie = request.user.postacie.all()
+        poprzednie_postacie.update(gracz=None)
         postac.gracz = request.user
         postac.save()
         return redirect("mp")
-
     postacie = Postac.objects.all()
-
     return render(request, "wybierz_postac.html", {
         "postacie": postacie
     })
