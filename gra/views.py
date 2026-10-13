@@ -56,3 +56,10 @@ def wybierz_postac(request):
     return render(request, "wybierz_postac.html", {
         "postacie": postacie
     })
+    
+def resetuj_postac(postac):
+    postac.hp = 100
+    postac.sila = 15
+    postac.postacumiejetnosc_set.all().delete()
+    postac.gracz = None
+    postac.save()
