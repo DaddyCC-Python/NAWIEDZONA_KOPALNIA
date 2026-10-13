@@ -3,7 +3,7 @@ from django.shortcuts import render,redirect
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
-
+from .models import Postac
     
 @login_required
 def twoja_postac(request):
@@ -46,13 +46,21 @@ def logowanie(request):
 def wybierz_postac(request):
     if request.method == "POST":
         postac_id = request.POST.get("postac_id")
-        postac = Postac.objects.get(id=postac_id)
-        poprzednie_postacie = request.user.postacie.all()
-        poprzednie_postacie.update(gracz=None)
+
+        try:
+            postac = Postac.objects.get(id=postac_id)
+        except (Postac.DoesNotExist, ValueError, TypeError):
+            return redirect("wybierz_postac")
+
+        request.user.postacie.update(gracz=None)
+
         postac.gracz = request.user
         postac.save()
+
         return redirect("twoja_postac")
+
     postacie = Postac.objects.all()
+
     return render(request, "wybierz_postac.html", {
         "postacie": postacie
     })
