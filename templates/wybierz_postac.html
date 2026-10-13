@@ -1,0 +1,16 @@
+<h1>WYBIERZ POSTAĆ</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for postac in postacie %}
+        <p>
+            <label>
+                <input type="radio" name="postac_id" value="{{ postac.id }}" required>
+                {{ postac.imie }} — HP: {{ postac.hp }}, Siła: {{ postac.sila }}, Przymiot: {{ postac.przymiot }}
+            </label>
+        </p>
+    {% endfor %}
+
+    <button type="submit">ROZPOCZNIJ GRĘ</button>
+</form>
