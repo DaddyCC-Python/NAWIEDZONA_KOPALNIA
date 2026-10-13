@@ -2,10 +2,10 @@ from django.urls import path
 
 from . import views
 
-# do zmiany: 
+
 
 urlpatterns = [
-    path("", views.stworz_postac, name="sp"), 
+    path("wybierz-postac/", views.wybierz_postac, name="wybierz_postac"),
 ]
 
 
