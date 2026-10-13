@@ -41,3 +41,18 @@ def logowanie(request):
     return render(request, "login.html", {
         "formularz": formularz
     })
+    
+@login_required
+def wybierz_postac(request):
+    if request.method == "POST":
+        postac_id = request.POST.get("postac_id")
+        postac = Postac.objects.get(id=postac_id, gracz=None)
+        postac.gracz = request.user
+        postac.save()
+        return redirect("mp")
+
+    postacie = Postac.objects.filter(gracz=None)
+
+    return render(request, "wybierz_postac.html", {
+        "postacie": postacie
+    })
