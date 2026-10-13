@@ -2,7 +2,7 @@
 from django.shortcuts import render,redirect
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, get_user_model
 from .models import Postac
     
 @login_required
@@ -16,7 +16,9 @@ def twoja_postac(request):
 
     return redirect("wybierz_postac")
 
+
 def logowanie(request):
+    User = get_user_model()
 
     if request.method == "POST":
         formularz = LoginForm(request.POST)
@@ -24,6 +26,7 @@ def logowanie(request):
         if formularz.is_valid():
             username = formularz.cleaned_data["username"]
             password = formularz.cleaned_data["password"]
+
             uzytkownik = authenticate(
                 request,
                 username=username,
@@ -32,16 +35,26 @@ def logowanie(request):
 
             if uzytkownik:
                 login(request, uzytkownik)
-                return redirect("twoja_postac")  
-            else:
+                return redirect("twoja_postac")
+
+            elif User.objects.filter(username=username).exists():
                 formularz.add_error(None, "Błąd logowania.")
+
+            else:
+                uzytkownik = User.objects.create_user(
+                    username=username,
+                    password=password
+                )
+                login(request, uzytkownik)
+                return redirect("twoja_postac")
+
     else:
         formularz = LoginForm()
 
     return render(request, "login.html", {
         "formularz": formularz
     })
-    
+
 @login_required
 def wybierz_postac(request):
     if request.method == "POST":
