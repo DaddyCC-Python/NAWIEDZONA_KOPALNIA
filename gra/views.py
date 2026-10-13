@@ -6,11 +6,15 @@ from django.contrib.auth import authenticate, login
 
     
 @login_required
-def moje_postacie(request):   # do zmiany 
-    postacie = request.user.postacie.all()
-    return render(request, "moje_postacie.html",{
-    "postacie": postacie
-    })
+def moje_postacie(request):
+    postac = request.user.postacie.first()
+
+    if postac:
+        return render(request, "twoja_postac.html", {
+            "postac": postac
+        })
+
+    return render(request, "wybierz_postac.html")
 
 def logowanie(request):
 
