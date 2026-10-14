@@ -21,6 +21,7 @@ from gra import views
 
 urlpatterns = [
     path("", views.logowanie, name="login"),
+    path("wyloguj", views.wyloguj, name="wyloguj"),
     path("twoja-postac/", views.twoja_postac, name="twoja_postac"),
     path("gra/", include("gra.urls")),
     path("admin/", admin.site.urls),
