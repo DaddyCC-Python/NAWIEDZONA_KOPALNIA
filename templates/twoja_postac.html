@@ -6,3 +6,8 @@
 <p>HP: {{ postac.hp }}</p>
 <p>Siła: {{ postac.sila }}</p>
 <p>Przymiot: {{ postac.przymiot }}</p>
+
+<form method="post" action="{% url 'wyloguj' %}">
+    {% csrf_token %}
+    <button type="submit">WYLOGUJ</button>
+</form>
