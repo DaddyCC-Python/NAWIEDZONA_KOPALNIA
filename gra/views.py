@@ -2,7 +2,7 @@
 from django.shortcuts import render,redirect
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login, get_user_model
+from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
     
 @login_required
@@ -84,3 +84,8 @@ def resetuj_postac(postac):
     postac.postacumiejetnosc_set.all().delete()
     postac.gracz = None
     postac.save()
+    
+@login_required
+def wyloguj(request):
+    logout(request)
+    return redirect("login")
