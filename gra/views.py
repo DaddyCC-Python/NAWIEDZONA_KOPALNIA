@@ -1,5 +1,5 @@
 
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, get_user_model, logout
@@ -15,6 +15,20 @@ def twoja_postac(request):
         })
 
     return redirect("wybierz_postac")
+
+
+@login_required
+def wejsc_do_kopalni(request):
+    postac = get_object_or_404(
+        Postac,
+        gracz=request.user
+    )
+
+    postac.w_kopalni = True
+    postac.lokacja = "Wejście do kopalni"
+    postac.save()
+
+    return redirect("twoja_postac")
 
 
 def logowanie(request):

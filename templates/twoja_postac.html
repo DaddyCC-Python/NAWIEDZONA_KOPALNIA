@@ -7,6 +7,15 @@
 <p>Siła: {{ postac.sila }}</p>
 <p>Przymiot: {{ postac.przymiot }}</p>
 
+{% if postac.w_kopalni %}
+    <p>Jesteś już w kopalni!</p>
+{% else %}
+    <form method="post" action="{% url 'wejsc_do_kopalni' %}">
+        {% csrf_token %}
+        <button type="submit">Wejdź do kopalni</button>
+    </form>
+{% endif %}
+
 <form method="post" action="{% url 'wyloguj' %}">
     {% csrf_token %}
     <button type="submit">WYLOGUJ</button>

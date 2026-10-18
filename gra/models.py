@@ -15,6 +15,13 @@ class Postac(models.Model):
     sila = models.IntegerField(default=15)
     przymiot = models.CharField(max_length=50, null=True, blank=True)
 
+    w_kopalni = models.BooleanField(default=False)
+    lokacja = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+
     gracz = models.ForeignKey(
     User,
     on_delete=models.CASCADE,
