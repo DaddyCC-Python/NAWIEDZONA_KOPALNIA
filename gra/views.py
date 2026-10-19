@@ -48,7 +48,7 @@ def wejsc_do_kopalni(request):
     postac.lokacja = "Wejście do kopalni"
     postac.save()
 
-    return redirect("twoja_postac")
+    return redirect("kopalnia")
 
 
 def logowanie(request):
