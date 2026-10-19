@@ -4,19 +4,39 @@ from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
-    
+
+
 @login_required
 def twoja_postac(request):
     postac = request.user.postacie.first()
 
-    if postac:
-        return render(request, "twoja_postac.html", {
-            "postac": postac
-        })
+    if not postac:
+        return redirect("wybierz_postac")
 
-    return redirect("wybierz_postac")
+    if postac.w_kopalni:
+        return redirect("kopalnia")
+
+    return render(request, "twoja_postac.html", {
+        "postac": postac
+    })
 
 
+@login_required
+def kopalnia(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    if not postac.w_kopalni:
+        return redirect("twoja_postac")
+
+    return render(request, "kopalnia.html", {
+        "postac": postac
+    })
+
+    
+    
 @login_required
 def wejsc_do_kopalni(request):
     postac = get_object_or_404(
