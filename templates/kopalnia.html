@@ -1,0 +1,15 @@
+
+<h1>NAWIEDZONA KOPALNIA</h1>
+
+<h2>{{ postac.lokacja }}</h2>
+
+<p>Wędrujesz mrocznym korytarzem kopalni...</p>
+
+<p>Postać: {{ postac.imie }}</p>
+<p>HP: {{ postac.hp }}</p>
+<p>Siła: {{ postac.sila }}</p>
+
+<form method="post" action="{% url 'wyloguj' %}">
+    {% csrf_token %}
+    <button type="submit">WYLOGUJ</button>
+</form>
