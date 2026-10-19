@@ -6,7 +6,9 @@ urlpatterns = [
     path("wyloguj/", views.wyloguj, name="wyloguj"),
     path("twoja-postac/", views.twoja_postac, name="twoja_postac"),
     path("wybierz-postac/", views.wybierz_postac, name="wybierz_postac"),
-    path("wejdz-do-kopalni/", views.wejsc_do_kopalni, name="wejsc_do_kopalni")
+    path("wejdz-do-kopalni/", views.wejsc_do_kopalni, name="wejsc_do_kopalni"),
+    path("kopalnia/", views.kopalnia, name="kopalnia")
+
 ]
 
 
