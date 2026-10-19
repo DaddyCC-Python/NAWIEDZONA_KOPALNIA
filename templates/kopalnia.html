@@ -1,15 +1,108 @@
 
-<h1>NAWIEDZONA KOPALNIA</h1>
+{% load static %}
 
-<h2>{{ postac.lokacja }}</h2>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<p>Wędrujesz mrocznym korytarzem kopalni...</p>
+    <title>Nawiedzona Kopalnia</title>
 
-<p>Postać: {{ postac.imie }}</p>
-<p>HP: {{ postac.hp }}</p>
-<p>Siła: {{ postac.sila }}</p>
+    <style>
+        .symbol {
+    display: inline-block;
+    width: 24px;
+    color: #aaa;
+    font-size: 20px;
+    text-align: center;
+    margin-right: 6px;
+}
+    
+        body {
+            margin: 0;
+            background-color: #151515;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
 
-<form method="post" action="{% url 'wyloguj' %}">
-    {% csrf_token %}
-    <button type="submit">WYLOGUJ</button>
-</form>
+        .scena-kopalni {
+            position: relative;
+            width: 100%;
+            min-height: 75vh;
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.25),
+                    rgba(0, 0, 0, 0.65)
+                ),
+                url("{% static 'gra/images/kopalnia.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .panel-gracza {
+            margin: 24px;
+            padding: 20px;
+            min-width: 220px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #777;
+            border-radius: 10px;
+        }
+
+        .panel-gracza h2 {
+            margin-top: 0;
+        }
+
+        .panel-gracza p {
+            margin: 10px 0;
+        }
+
+        .przycisk {
+            padding: 10px 16px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .scena-kopalni {
+                min-height: 70vh;
+            }
+
+            .panel-gracza {
+                margin: 12px;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="scena-kopalni">
+
+        <section class="panel-gracza">
+            <h2>{{ postac.imie }}</h2>
+
+            
+<p><span class="symbol">♱</span> HP: {{ postac.hp }}</p>
+<p><span class="symbol">⚔</span> Siła: {{ postac.sila }}</p>
+<p><span class="symbol">☽</span> Przymiot: {{ postac.przymiot }}</p>
+<p><span class="symbol">⌖</span> {{ postac.lokacja }}</p>
+
+
+            <form method="post" action="{% url 'wyloguj' %}">
+                {% csrf_token %}
+                <button class="przycisk" type="submit">
+                    Wyloguj
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>
