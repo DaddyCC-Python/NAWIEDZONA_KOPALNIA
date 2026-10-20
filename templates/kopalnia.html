@@ -1,108 +1,151 @@
-
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Nawiedzona Kopalnia</title>
-
     <style>
-        .symbol {
-    display: inline-block;
-    width: 24px;
-    color: #aaa;
-    font-size: 20px;
-    text-align: center;
-    margin-right: 6px;
-}
-    
+        * {
+            box-sizing: border-box;
+        }
         body {
             margin: 0;
-            background-color: #151515;
-            color: white;
-            font-family: Arial, sans-serif;
+            background-color: #080909;
+            color: #dedbd3;
+            font-family: Georgia, "Times New Roman", serif;
         }
-
+        /* Główny obszar gry */
         .scena-kopalni {
             position: relative;
             width: 100%;
-            min-height: 75vh;
+            max-width: 1264px;
+            aspect-ratio: 1264 / 832;
+            margin: 0 auto;
             background-image:
-                linear-gradient(
-                    rgba(0, 0, 0, 0.25),
-                    rgba(0, 0, 0, 0.65)
-                ),
                 url("{% static 'gra/images/kopalnia.jpg' %}");
-            background-size: cover;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
             background-position: center;
-            display: flex;
-            align-items: flex-end;
         }
-
+        /* Dane postaci w ozdobnej ramce */
         .panel-gracza {
-            margin: 24px;
-            padding: 20px;
-            min-width: 220px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid #777;
-            border-radius: 10px;
-        }
-
-        .panel-gracza h2 {
-            margin-top: 0;
-        }
-
-        .panel-gracza p {
-            margin: 10px 0;
-        }
-
-        .przycisk {
-            padding: 10px 16px;
-            margin-top: 12px;
+            position: absolute;
+            /*
+            Pozycja względem całej grafiki.
+            Wartości dopasujemy po pierwszym uruchomieniu.
+            */
+            left: 10.5%;
+            top: 15.8%;
+            width: 15.5%;
+            height: 11.5%;
+            padding: 0.5% 1%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3%;
+            overflow: hidden;
+            color: #dedbd3;
+            background: transparent;
             border: none;
-            border-radius: 5px;
+            border-radius: 0;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .panel-gracza h2 {
+            margin: 0 0 2%;
+            color: #d9c49a;
+            font-size: clamp(9px, 1.15vw, 15px);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .statystyka {
+            margin: 0;
+            font-size: clamp(7px, 0.85vw, 11px);
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+        .wartosc {
+            color: #e0c18b;
+        }
+        .hp {
+            color: #d96a65;
+        }
+        /* Przycisk wylogowania pozostaje funkcjonalny */
+        .formularz-wylogowania {
+            position: absolute;
+            right: 2.5%;
+            bottom: 4.2%;
+            margin: 0;
+        }
+        .przycisk {
+            padding: 8px 14px;
+            color: #dedbd3;
+            background: rgba(8, 8, 8, 0.85);
+            border: 1px solid #756b5d;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
             cursor: pointer;
         }
-
+        .przycisk:hover {
+            background: rgba(65, 49, 35, 0.95);
+            border-color: #c1a477;
+        }
+        /* Węższe ekrany */
         @media (max-width: 600px) {
             .scena-kopalni {
-                min-height: 70vh;
+                width: 100%;
             }
-
             .panel-gracza {
-                margin: 12px;
-                min-width: 0;
+                padding: 0.3%;
+                gap: 2%;
+            }
+            .panel-gracza h2 {
+                font-size: clamp(6px, 1.8vw, 10px);
+                letter-spacing: 0;
+            }
+            .statystyka {
+                font-size: clamp(5px, 1.3vw, 8px);
+            }
+            .przycisk {
+                padding: 4px 6px;
+                font-size: 8px;
             }
         }
     </style>
 </head>
-
 <body>
-
     <main class="scena-kopalni">
-
         <section class="panel-gracza">
             <h2>{{ postac.imie }}</h2>
-
-            
-<p><span class="symbol">♱</span> HP: {{ postac.hp }}</p>
-<p><span class="symbol">⚔</span> Siła: {{ postac.sila }}</p>
-<p><span class="symbol">☽</span> Przymiot: {{ postac.przymiot }}</p>
-<p><span class="symbol">⌖</span> {{ postac.lokacja }}</p>
-
-
-            <form method="post" action="{% url 'wyloguj' %}">
-                {% csrf_token %}
-                <button class="przycisk" type="submit">
-                    Wyloguj
-                </button>
-            </form>
+            <p class="statystyka">
+                <span class="hp">♥</span>
+                HP:
+                <span class="wartosc">{{ postac.hp }}</span>
+            </p>
+            <p class="statystyka">
+                ⚔ Siła:
+                <span class="wartosc">{{ postac.sila }}</span>
+            </p>
+            <p class="statystyka">
+                ☽ Przymiot:
+                <span class="wartosc">{{ postac.przymiot }}</span>
+            </p>
+            <p class="statystyka">
+                ⌖ {{ postac.lokacja }}
+            </p>
         </section>
-
+        <form
+            class="formularz-wylogowania"
+            method="post"
+            action="{% url 'wyloguj' %}"
+        >
+            {% csrf_token %}
+            <button class="przycisk" type="submit">
+                Wyloguj
+            </button>
+        </form>
     </main>
-
 </body>
 </html>
