@@ -71,27 +71,31 @@
         .hp {
             color: #d96a65;
         }
-        /* Przycisk wylogowania pozostaje funkcjonalny */
-        .formularz-wylogowania {
-            position: absolute;
-            right: 2.5%;
-            bottom: 4.2%;
-            margin: 0;
-        }
-        .przycisk {
-            padding: 8px 14px;
-            color: #dedbd3;
-            background: rgba(8, 8, 8, 0.85);
-            border: 1px solid #756b5d;
-            border-radius: 4px;
-            font-family: inherit;
-            font-size: 12px;
-            cursor: pointer;
-        }
-        .przycisk:hover {
-            background: rgba(65, 49, 35, 0.95);
-            border-color: #c1a477;
-        }
+        
+        .obszar-wylogowania {
+    position: absolute;
+
+    /* Położenie przycisku na grafice */
+    right: 2.5%;
+    bottom: 4.2%;
+
+    width: 18%;
+    height: 8%;
+
+    margin: 0;
+    z-index: 10;
+}
+
+.obszar-wylogowania button {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
         /* Węższe ekrany */
         @media (max-width: 600px) {
             .scena-kopalni {
@@ -107,10 +111,6 @@
             }
             .statystyka {
                 font-size: clamp(5px, 1.3vw, 8px);
-            }
-            .przycisk {
-                padding: 4px 6px;
-                font-size: 8px;
             }
         }
     </style>
@@ -136,9 +136,19 @@
                 ⌖ {{ postac.lokacja }}
             </p>
         </section>
-       
+            <form
+            class="obszar-wylogowania"
+            method="post"
+            action="{% url 'wyloguj' %}"
+        >
+            {% csrf_token %}
 
-        
+            <button
+                type="submit"
+                aria-label="Wyloguj"
+                title="Wyloguj"
+            ></button>
+        </form>
     </main>
 </body>
 </html>
