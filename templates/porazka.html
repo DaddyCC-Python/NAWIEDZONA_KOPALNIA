@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Koniec wyprawy</title>
+</head>
+<body>
+    <h1>☠️ TWOJA WYPRAWA DOBIEGŁA KOŃCA</h1>
+
+    <p>
+        Postać {{ postac.imie }} zginęła w mrocznych
+        korytarzach Nawiedzonej Kopalni.
+    </p>
+
+    <p>
+        Kopalnia wciąż skrywa swoje tajemnice.
+        Czy odważysz się spróbować ponownie?
+    </p>
+
+    <form method="post" action="{% url 'nowa_wyprawa' %}">
+        {% csrf_token %}
+        <button type="submit">Rozpocznij nową wyprawę</button>
+    </form>
+</body>
+</html>
