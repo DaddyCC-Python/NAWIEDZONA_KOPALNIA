@@ -172,6 +172,9 @@ def nowa_wyprawa(request):
 
     if postac.hp > 0:
         return redirect("twoja_postac")
+    
+    request.session.pop("wyprawa", None)
+    request.session.pop("komunikat", None)
 
     resetuj_postac(postac)
 
