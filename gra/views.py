@@ -2,6 +2,7 @@
 from django.shortcuts import render,redirect, get_object_or_404
 from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
 
@@ -12,7 +13,9 @@ def twoja_postac(request):
 
     if not postac:
         return redirect("wybierz_postac")
-
+    if postac.hp <= 0:
+        return redirect("porazka")
+    
     if postac.w_kopalni:
         return redirect("kopalnia")
 
@@ -27,6 +30,9 @@ def kopalnia(request):
 
     if not postac:
         return redirect("wybierz_postac")
+    
+    if postac.hp <= 0:
+        return redirect("porazka")
 
     if not postac.w_kopalni:
         return redirect("twoja_postac")
@@ -115,9 +121,40 @@ def wybierz_postac(request):
 def resetuj_postac(postac):
     postac.hp = 100
     postac.sila = 15
-    postac.postacumiejetnosc_set.all().delete()
+    postac.w_kopalni = False
+    postac.lokacja = ""
     postac.gracz = None
     postac.save()
+    
+@login_required
+def porazka(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    if postac.hp > 0:
+        return redirect("twoja_postac")
+
+    return render(request, "porazka.html", {
+        "postac": postac
+    })
+
+
+@login_required
+@require_POST
+def nowa_wyprawa(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    if postac.hp > 0:
+        return redirect("twoja_postac")
+
+    resetuj_postac(postac)
+
+    return redirect("wybierz_postac")
     
 @login_required
 def wyloguj(request):
