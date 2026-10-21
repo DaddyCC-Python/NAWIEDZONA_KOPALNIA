@@ -5,6 +5,8 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
+from .mechanika import oblicz_atak, oblicz_obrazenia
+from .przeciwnicy import stworz_gornika_zombie
 
 
 @login_required
@@ -36,11 +38,25 @@ def kopalnia(request):
 
     if not postac.w_kopalni:
         return redirect("twoja_postac")
+        
+    wyprawa = request.session.get("wyprawa")
+
+    if not wyprawa:
+        wyprawa = {
+            "etap": "zombie",
+            "zombie_hp": 30,
+        }
+        request.session["wyprawa"] = wyprawa
+
+    komunikat = request.session.pop("komunikat", "")
+    
 
     return render(request, "kopalnia.html", {
-        "postac": postac
-    })
-
+    "postac": postac,
+    "wyprawa": wyprawa,
+    "komunikat": komunikat,
+    "przeciwnik_nazwa": "Górnik zombie",
+})
     
     
 @login_required
@@ -49,6 +65,11 @@ def wejsc_do_kopalni(request):
         Postac,
         gracz=request.user
     )
+    if not postac.w_kopalni:
+    request.session["wyprawa"] = {
+        "etap": "zombie",
+        "zombie_hp": 30,
+    }
 
     postac.w_kopalni = True
     postac.lokacja = "Wejście do kopalni"
@@ -155,6 +176,83 @@ def nowa_wyprawa(request):
     resetuj_postac(postac)
 
     return redirect("wybierz_postac")
+    
+@login_required
+@require_POST
+def atakuj(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    if postac.hp <= 0:
+        return redirect("porazka")
+
+    if not postac.w_kopalni:
+        return redirect("twoja_postac")
+
+    wyprawa = request.session.get("wyprawa")
+
+    if not wyprawa or wyprawa.get("etap") != "zombie":
+        return redirect("kopalnia")
+
+    przeciwnik = stworz_gornika_zombie()
+    przeciwnik.hp = wyprawa["zombie_hp"]
+
+    # Atak gracza
+    obrazenia_gracza = oblicz_atak(
+        postac,
+        postac.sila,
+    )
+
+    przeciwnik.hp = max(
+        0,
+        przeciwnik.hp - obrazenia_gracza,
+    )
+
+    # Przeciwnik pokonany
+    if przeciwnik.hp <= 0:
+        wyprawa["zombie_hp"] = 0
+        wyprawa["etap"] = "korytarz"
+
+        request.session["wyprawa"] = wyprawa
+
+        postac.lokacja = "Korytarz kopalni"
+        postac.save()
+
+        request.session["komunikat"] = (
+            f"Pokonujesz przeciwnika: {przeciwnik.nazwa}! "
+            "Droga do korytarza jest wolna."
+        )
+
+        return redirect("kopalnia")
+
+    # Kontratak zombie
+    obrazenia_zombie = oblicz_obrazenia(
+        postac,
+        przeciwnik.bazowe_obrazenia,
+    )
+
+    postac.hp = max(
+        0,
+        postac.hp - obrazenia_zombie,
+    )
+    postac.save()
+
+    wyprawa["zombie_hp"] = przeciwnik.hp
+    request.session["wyprawa"] = wyprawa
+
+    if postac.hp <= 0:
+        return redirect("porazka")
+
+    request.session["komunikat"] = (
+        f"Zadajesz {obrazenia_gracza} obrażeń. "
+        f"{przeciwnik.nazwa} ma {przeciwnik.hp} HP. "
+        f"Zombie kontratakuje i zadaje Ci "
+        f"{obrazenia_zombie} obrażeń."
+    )
+
+    return redirect("kopalnia")
     
 @login_required
 def wyloguj(request):
