@@ -74,6 +74,56 @@
         
         .obszar-wylogowania {
     position: absolute;
+    
+        .panel-walki {
+    position: absolute;
+    left: 32%;
+    top: 42%;
+    width: 48%;
+    padding: 2%;
+    color: #dedbd3;
+    background: rgba(8, 9, 9, 0.88);
+    border: 1px solid #76664c;
+    text-align: center;
+    text-shadow: 1px 1px 3px #000;
+}
+
+.panel-walki h2 {
+    margin-top: 0;
+    color: #d9c49a;
+}
+
+.panel-walki button {
+    padding: 10px 18px;
+    color: #dedbd3;
+    background: #34251f;
+    border: 1px solid #9a7654;
+    cursor: pointer;
+}
+
+.panel-walki button:hover {
+    background: #52352a;
+}
+
+.komunikat {
+    color: #e0c18b;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .panel-walki {
+        left: 27%;
+        top: 38%;
+        width: 68%;
+        padding: 2%;
+        font-size: 11px;
+    }
+
+    .panel-walki button {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
 
     /* Położenie przycisku na grafice */
     right: 2.5%;
@@ -136,6 +186,7 @@
                 ⌖ {{ postac.lokacja }}
             </p>
         </section>
+        
             <form
             class="obszar-wylogowania"
             method="post"
