@@ -66,7 +66,7 @@ def wejsc_do_kopalni(request):
         gracz=request.user
     )
     if not postac.w_kopalni:
-    request.session["wyprawa"] = {
+        request.session["wyprawa"] = {
         "etap": "zombie",
         "zombie_hp": 30,
     }

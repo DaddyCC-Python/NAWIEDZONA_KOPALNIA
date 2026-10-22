@@ -15,6 +15,11 @@ class Postac(models.Model):
     sila = models.IntegerField(default=15)
     przymiot = models.CharField(max_length=50, null=True, blank=True)
 
+    opis_przymiotu = models.TextField(
+    blank=True,
+    default="",
+)
+
     w_kopalni = models.BooleanField(default=False)
     lokacja = models.CharField(
         max_length=100,
@@ -44,3 +49,4 @@ class PostacUmiejetnosc(models.Model):
     postac = models.ForeignKey(Postac, on_delete=models.CASCADE)
     umiejetnosc = models.ForeignKey(Umiejetnosc, on_delete=models.CASCADE)
     poziom = models.IntegerField(default=1)
+
