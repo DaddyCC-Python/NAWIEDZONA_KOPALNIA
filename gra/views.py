@@ -256,6 +256,61 @@ def atakuj(request):
     )
 
     return redirect("kopalnia")
+
+@login_required
+@require_POST
+def idz_dalej(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    if postac.hp <= 0:
+        return redirect("porazka")
+
+    if not postac.w_kopalni:
+        return redirect("twoja_postac")
+
+    wyprawa = request.session.get("wyprawa")
+
+    if not wyprawa or wyprawa.get("etap") != "korytarz":
+        return redirect("kopalnia")
+
+    # Sprawdzamy, czy postać uniknęła pułapki.
+    if czy_uniknie_zdarzenia(postac):
+        obrazenia = 0
+        komunikat = (
+            "Dzięki swojej przenikliwości dostrzegasz pułapkę "
+            "i bezpiecznie ją omijasz!"
+        )
+    else:
+        obrazenia = popraw_wynik_zdarzenia(postac, 25)
+
+        postac.hp = max(0, postac.hp - obrazenia)
+        postac.save()
+
+        komunikat = (
+            f"Uruchamiasz pułapkę! Otrzymujesz {obrazenia} obrażeń."
+        )
+
+    if postac.hp <= 0:
+        request.session["komunikat"] = (
+            komunikat + " Pułapka okazała się śmiertelna."
+        )
+        return redirect("porazka")
+
+    wyprawa["etap"] = "boss"
+    wyprawa["boss_hp"] = 60
+    request.session["wyprawa"] = wyprawa
+
+    postac.lokacja = "Niższy poziom kopalni"
+    postac.save()
+
+    request.session["komunikat"] = (
+        komunikat + " Schodzisz niżej. Na Twojej drodze staje boss!"
+    )
+
+    return redirect("kopalnia")
     
 @login_required
 def wyloguj(request):
