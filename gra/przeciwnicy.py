@@ -14,3 +14,11 @@ def stworz_gornika_zombie():
         hp=30,
         bazowe_obrazenia=10,
     )
+
+def stworz_bossa():
+
+    return Przeciwnik(
+        nazwa="Nadzorca kopalni",
+        hp=50,
+        bazowe_obrazenia=15,
+    )
