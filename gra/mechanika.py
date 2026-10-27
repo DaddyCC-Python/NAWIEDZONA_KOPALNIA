@@ -43,9 +43,9 @@ def czy_uniknie_zdarzenia(postac):
 
 
 def popraw_wynik_zdarzenia(postac, wynik):
-    
+
     if postac.przymiot == "Szczęściarz":
         if random.random() < 0.20:
-            return wynik + 1
+            return max(0, wynik - 1)
 
     return wynik
