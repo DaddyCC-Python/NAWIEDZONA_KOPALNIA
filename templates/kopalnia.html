@@ -239,7 +239,11 @@
 
                 <p>Pokonałeś Górnika zombie.</p>
                 <p>Przed Tobą mroczny korytarz...</p>
-
+                
+                <form method="post" action="{% url 'idz_dalej' %}">
+                    {% csrf_token %}
+                    <button type="submit">Idź dalej</button>
+                </form>
             {% endif %}
 
         </section>
