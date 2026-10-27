@@ -19,6 +19,6 @@ def stworz_bossa():
 
     return Przeciwnik(
         nazwa="Nadzorca kopalni",
-        hp=50,
+        hp=60,
         bazowe_obrazenia=15,
     )
