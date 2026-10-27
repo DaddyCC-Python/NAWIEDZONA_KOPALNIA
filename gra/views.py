@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
-from .mechanika import oblicz_atak, oblicz_obrazenia
+from . import mechanika
 from .przeciwnicy import stworz_gornika_zombie
 
 
