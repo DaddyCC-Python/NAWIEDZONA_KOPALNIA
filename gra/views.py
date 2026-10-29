@@ -5,8 +5,13 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, get_user_model, logout
 from .models import Postac
-from . import mechanika
-from .przeciwnicy import stworz_gornika_zombie
+from .mechanika import (
+    oblicz_atak,
+    oblicz_obrazenia,
+    oblicz_odpoczynek,
+    czy_uniknie_zdarzenia,
+)
+from .przeciwnicy import stworz_gornika_zombie, stworz_bossa
 
 
 @login_required
@@ -49,14 +54,22 @@ def kopalnia(request):
         request.session["wyprawa"] = wyprawa
 
     komunikat = request.session.pop("komunikat", "")
-    
 
+
+    if wyprawa["etap"] == "zombie":
+        przeciwnik = stworz_gornika_zombie()
+    
+    elif wyprawa["etap"] == "boss":
+        przeciwnik = stworz_bossa()
+    
     return render(request, "kopalnia.html", {
-    "postac": postac,
-    "wyprawa": wyprawa,
-    "komunikat": komunikat,
-    "przeciwnik_nazwa": "Górnik zombie",
-})
+        "postac": postac,
+        "wyprawa": wyprawa,
+        "komunikat": komunikat,
+        "przeciwnik_nazwa": przeciwnik.nazwa,
+    })
+
+    
     
     
 @login_required
