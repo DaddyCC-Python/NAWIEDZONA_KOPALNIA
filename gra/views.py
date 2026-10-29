@@ -209,11 +209,16 @@ def atakuj(request):
 
     wyprawa = request.session.get("wyprawa")
 
-    if not wyprawa or wyprawa.get("etap") != "zombie":
+    if not wyprawa or wyprawa.get("etap") not in ("zombie", "boss"):
         return redirect("kopalnia")
 
-    przeciwnik = stworz_gornika_zombie()
-    przeciwnik.hp = wyprawa["zombie_hp"]
+    if wyprawa["etap"] == "zombie":
+        przeciwnik = stworz_gornika_zombie()
+        przeciwnik.hp = wyprawa["zombie_hp"]
+
+    elif wyprawa["etap"] == "boss":
+        przeciwnik = stworz_bossa()
+        przeciwnik.hp = wyprawa["boss_hp"]
 
     # Atak gracza
     obrazenia_gracza = oblicz_atak(
