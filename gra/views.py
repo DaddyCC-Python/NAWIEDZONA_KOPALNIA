@@ -265,20 +265,27 @@ def atakuj(request):
 
         return redirect("kopalnia")
 
-    # Kontratak zombie
-    obrazenia_zombie = oblicz_obrazenia(
+    # Kontratak 
+    
+    obrazenia_kontrataku = oblicz_obrazenia(
         postac,
         przeciwnik.bazowe_obrazenia,
     )
 
     postac.hp = max(
         0,
-        postac.hp - obrazenia_zombie,
+        postac.hp - obrazenia_kontrataku,
     )
-    postac.save()
+        postac.save()
 
-    wyprawa["zombie_hp"] = przeciwnik.hp
+    if przeciwnik.nazwa == "Górnik zombie":
+        wyprawa["zombie_hp"] = przeciwnik.hp
+    
+    elif przeciwnik.nazwa == "Nadzorca kopalni":
+        wyprawa["boss_hp"] = przeciwnik.hp
+    
     request.session["wyprawa"] = wyprawa
+
 
     if postac.hp <= 0:
         return redirect("porazka")
