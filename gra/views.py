@@ -293,8 +293,8 @@ def atakuj(request):
     request.session["komunikat"] = (
         f"Zadajesz {obrazenia_gracza} obrażeń. "
         f"{przeciwnik.nazwa} ma {przeciwnik.hp} HP. "
-        f"Zombie kontratakuje i zadaje Ci "
-        f"{obrazenia_zombie} obrażeń."
+        f"{przeciwnik.nazwa} kontratakuje i zadaje Ci "
+        f"{obrazenia_kontrataku} obrażeń."
     )
 
     return redirect("kopalnia")
