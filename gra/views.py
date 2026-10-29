@@ -276,7 +276,7 @@ def atakuj(request):
         0,
         postac.hp - obrazenia_kontrataku,
     )
-        postac.save()
+    postac.save()
 
     if przeciwnik.nazwa == "Górnik zombie":
         wyprawa["zombie_hp"] = przeciwnik.hp

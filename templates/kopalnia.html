@@ -28,17 +28,24 @@
             aspect-ratio: 1264 / 832;
             margin: 0 auto;
 
-            
-            {% if wyprawa.etap == "boss" %}
-    background-image: url("{% static 'gra/images/nizszy_poziom.png' %}");
-{% else %}
-    background-image: url("{% static 'gra/images/kopalnia.png' %}");
-{% endif %}
-            
-            
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-position: center;
+        }
+
+        /* Tło początkowej walki */
+        .etap-zombie {
+            background-image: url("{% static 'gra/images/kopalnia.png' %}");
+        }
+
+        /* Tło korytarza */
+        .etap-korytarz {
+            background-image: url("{% static 'gra/images/korytarz.png' %}");
+        }
+
+        /* Tło walki z bossem */
+        .etap-boss {
+            background-image: url("{% static 'gra/images/boss.png' %}");
         }
 
         /* Panel statystyk postaci */
@@ -88,7 +95,7 @@
             color: #d96a65;
         }
 
-        /* Panel walki */
+        /* Panel walki i wyprawy */
         .panel-walki {
             position: absolute;
             left: 32%;
@@ -192,7 +199,15 @@
 </head>
 
 <body>
-    <main class="scena-kopalni">
+
+    <main class="scena-kopalni
+        {% if wyprawa.etap == 'zombie' %}
+            etap-zombie
+        {% elif wyprawa.etap == 'korytarz' %}
+            etap-korytarz
+        {% elif wyprawa.etap == 'boss' %}
+            etap-boss
+        {% endif %}">
 
         <!-- STATYSTYKI POSTACI -->
         <section class="panel-gracza">
@@ -246,11 +261,26 @@
 
                 <p>Pokonałeś Górnika zombie.</p>
                 <p>Przed Tobą mroczny korytarz...</p>
-                
+
                 <form method="post" action="{% url 'idz_dalej' %}">
                     {% csrf_token %}
                     <button type="submit">Idź dalej</button>
                 </form>
+
+            {% elif wyprawa.etap == "boss" %}
+
+                <h2>Nadzorca kopalni</h2>
+
+                <p>
+                    HP przeciwnika:
+                    {{ wyprawa.boss_hp }}
+                </p>
+
+                <form method="post" action="{% url 'atakuj' %}">
+                    {% csrf_token %}
+                    <button type="submit">⚔ Atakuj</button>
+                </form>
+
             {% endif %}
 
         </section>
@@ -271,5 +301,6 @@
         </form>
 
     </main>
+
 </body>
 </html>
