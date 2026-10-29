@@ -228,18 +228,35 @@ def atakuj(request):
 
     # Przeciwnik pokonany
     if przeciwnik.hp <= 0:
-        wyprawa["zombie_hp"] = 0
-        wyprawa["etap"] = "korytarz"
-
-        request.session["wyprawa"] = wyprawa
-
-        postac.lokacja = "Korytarz kopalni"
-        postac.save()
-
-        request.session["komunikat"] = (
-            f"Pokonujesz przeciwnika: {przeciwnik.nazwa}! "
-            "Droga do korytarza jest wolna."
-        )
+        if przeciwnik.nazwa == "Górnik zombie":
+            wyprawa["zombie_hp"] = 0
+            wyprawa["etap"] = "korytarz"
+    
+            request.session["wyprawa"] = wyprawa
+    
+            postac.lokacja = "Korytarz kopalni"
+            postac.save()
+    
+            request.session["komunikat"] = (
+                f"Pokonujesz przeciwnika: {przeciwnik.nazwa}! "
+                "Droga do korytarza jest wolna."
+            )
+    
+            return redirect("kopalnia")
+            
+        elif przeciwnik.nazwa == "Nadzorca kopalni":
+            wyprawa["boss_hp"] = 0
+            wyprawa["etap"] = "wyjscie_z_kopalni"
+    
+            request.session["wyprawa"] = wyprawa
+    
+            postac.lokacja = "Wyjscie"
+            postac.save()
+    
+            request.session["komunikat"] = (
+                f"Pokonujesz bossa, którym był obrzydliwy {przeciwnik.nazwa}! "
+                "Uratowales okoliczną ludność przed podłymi kreaturami z NAWIEDZONEJ KOPALNI. Jestes bohaterem! Koniec gry."
+            )
 
         return redirect("kopalnia")
 
