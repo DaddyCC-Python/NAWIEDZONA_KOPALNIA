@@ -37,13 +37,13 @@ def kopalnia(request):
 
     if not postac:
         return redirect("wybierz_postac")
-    
+
     if postac.hp <= 0:
         return redirect("porazka")
 
     if not postac.w_kopalni:
         return redirect("twoja_postac")
-        
+
     wyprawa = request.session.get("wyprawa")
 
     if not wyprawa:
@@ -55,22 +55,12 @@ def kopalnia(request):
 
     komunikat = request.session.pop("komunikat", "")
 
-
-    if wyprawa["etap"] == "zombie":
-        przeciwnik = stworz_gornika_zombie()
-    
-    elif wyprawa["etap"] == "boss":
-        przeciwnik = stworz_bossa()
-    
     return render(request, "kopalnia.html", {
         "postac": postac,
         "wyprawa": wyprawa,
         "komunikat": komunikat,
-        "przeciwnik_nazwa": przeciwnik.nazwa,
     })
 
-    
-    
     
 @login_required
 def wejsc_do_kopalni(request):
