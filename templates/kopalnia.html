@@ -47,6 +47,11 @@
         .etap-boss {
             background-image: url("{% static 'gra/images/boss.png' %}");
         }
+        
+        /* Tło finałowe - wyjście z kopalni */
+        .etap-wyjscie {
+            background-image: url("{% static 'gra/images/wyjscie.png' %}");
+        }
 
         /* Panel statystyk postaci */
         .panel-gracza {
@@ -207,6 +212,8 @@
             etap-korytarz
         {% elif wyprawa.etap == 'boss' %}
             etap-boss
+        {% elif wyprawa.etap == 'wyjscie_z_kopalni' %}
+            etap-wyjscie
         {% endif %}">
 
         <!-- STATYSTYKI POSTACI -->
