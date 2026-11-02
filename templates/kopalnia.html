@@ -287,6 +287,24 @@
                     {% csrf_token %}
                     <button type="submit">⚔ Atakuj</button>
                 </form>
+                
+            {% elif wyprawa.etap == "wyjscie_z_kopalni" %}
+
+                <h2>ZWYCIĘSTWO!</h2>
+            
+                <p>
+                    Pokonałeś Nadzorcę kopalni!
+                </p>
+            
+                <p>
+                    Uratowałeś okoliczną ludność przed
+                    podłymi kreaturami z NAWIEDZONEJ KOPALNI.
+                </p>
+            
+                <p>
+                    Wydostałeś się na powierzchnię.
+                    Jesteś bohaterem!
+                </p>
 
             {% endif %}
 
