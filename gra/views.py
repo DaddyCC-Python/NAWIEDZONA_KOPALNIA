@@ -10,6 +10,7 @@ from .mechanika import (
     oblicz_obrazenia,
     oblicz_odpoczynek,
     czy_uniknie_zdarzenia,
+    popraw_wynik_zdarzenia,
 )
 from .przeciwnicy import stworz_gornika_zombie, stworz_bossa
 
