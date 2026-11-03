@@ -1,25 +1,88 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Koniec wyprawy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Porażka - Nawiedzona Kopalnia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #080b10;
+            font-family: Georgia, serif;
+        }
+
+        .ekran-porazki {
+            position: relative;
+            width: 100%;
+            max-width: 1536px;
+            aspect-ratio: 1536 / 1024;
+            background-image: url("{% static 'gra/images/porazka.png' %}");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .przycisk-ponownie {
+            position: absolute;
+            left: 64%;
+            top: 87%;
+            transform: translate(-50%, -50%);
+
+            padding: 14px 28px;
+            border: 2px solid #9b8060;
+            border-radius: 5px;
+
+            background: linear-gradient(#29231d, #090909);
+            color: #f1dfc3;
+
+            font-family: Georgia, serif;
+            font-size: clamp(14px, 2vw, 28px);
+            cursor: pointer;
+
+            box-shadow: 0 0 12px #000;
+        }
+
+        .przycisk-ponownie:hover {
+            background: linear-gradient(#59432c, #21170f);
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .ekran-porazki {
+                width: 100%;
+            }
+
+            .przycisk-ponownie {
+                padding: 6px 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>☠️ TWOJA WYPRAWA DOBIEGŁA KOŃCA</h1>
 
-    <p>
-        Postać {{ postac.imie }} zginęła w mrocznych
-        korytarzach Nawiedzonej Kopalni.
-    </p>
+    <main class="ekran-porazki">
 
-    <p>
-        Kopalnia wciąż skrywa swoje tajemnice.
-        Czy odważysz się spróbować ponownie?
-    </p>
+        <form method="post" action="{% url 'nowa_wyprawa' %}">
+            {% csrf_token %}
+            <button class="przycisk-ponownie" type="submit">
+                Rozpocznij nową wyprawę
+            </button>
+        </form>
 
-    <form method="post" action="{% url 'nowa_wyprawa' %}">
-        {% csrf_token %}
-        <button type="submit">Rozpocznij nową wyprawę</button>
-    </form>
+    </main>
+
 </body>
 </html>
