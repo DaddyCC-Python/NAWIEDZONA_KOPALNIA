@@ -43,14 +43,32 @@
             background-image: url("{% static 'gra/images/korytarz.png' %}");
         }
 
+        /* Tło pułapki */
+        .etap-pulapka {
+            background-image: url("{% static 'gra/images/korytarz.png' %}");
+        }
+
         /* Tło walki z bossem */
         .etap-boss {
             background-image: url("{% static 'gra/images/boss.png' %}");
         }
-        
-        /* Tło finałowe - wyjście z kopalni */
+
+        /* Tło finałowe */
         .etap-wyjscie {
             background-image: url("{% static 'gra/images/wyjscie.png' %}");
+        }
+
+        /* Portret zakapturzonej postaci */
+        .portret-gracza {
+            position: absolute;
+            left: 2.7%;
+            top: 16.7%;
+            width: 6.5%;
+            height: 11.1%;
+
+            object-fit: fill;
+            z-index: 4;
+            pointer-events: none;
         }
 
         /* Panel statystyk postaci */
@@ -144,7 +162,7 @@
             line-height: 1.5;
         }
 
-        /* Przycisk WYLOGUJ na grafice */
+        /* Przycisk WYLOGUJ */
         .obszar-wylogowania {
             position: absolute;
             right: 2.5%;
@@ -210,14 +228,26 @@
             etap-zombie
         {% elif wyprawa.etap == 'korytarz' %}
             etap-korytarz
+        {% elif wyprawa.etap == 'pulapka' %}
+            etap-pulapka
         {% elif wyprawa.etap == 'boss' %}
             etap-boss
         {% elif wyprawa.etap == 'wyjscie_z_kopalni' %}
             etap-wyjscie
         {% endif %}">
 
+        <!-- PORTRET POSTACI -->
+        {% if wyprawa.etap != "zombie" %}
+            <img
+                class="portret-gracza"
+                src="{% static 'gra/images/portret_zakapturzonej_postaci.png' %}"
+                alt="Zakapturzona postać"
+            >
+        {% endif %}
+
         <!-- STATYSTYKI POSTACI -->
         <section class="panel-gracza">
+
             <h2>{{ postac.imie }}</h2>
 
             <p class="statystyka">
@@ -239,6 +269,7 @@
             <p class="statystyka">
                 ⌖ {{ postac.lokacja }}
             </p>
+
         </section>
 
         <!-- PANEL WALKI I WYPRAWY -->
@@ -274,6 +305,19 @@
                     <button type="submit">Idź dalej</button>
                 </form>
 
+            {% elif wyprawa.etap == "pulapka" %}
+
+                <h2>Pułapka!</h2>
+
+                <p>
+                    Przed Tobą dalsza droga w głąb kopalni.
+                </p>
+
+                <form method="post" action="{% url 'idz_dalej' %}">
+                    {% csrf_token %}
+                    <button type="submit">Idź dalej</button>
+                </form>
+
             {% elif wyprawa.etap == "boss" %}
 
                 <h2>Nadzorca kopalni</h2>
@@ -287,24 +331,29 @@
                     {% csrf_token %}
                     <button type="submit">⚔ Atakuj</button>
                 </form>
-                
+
             {% elif wyprawa.etap == "wyjscie_z_kopalni" %}
 
                 <h2>ZWYCIĘSTWO!</h2>
-            
+
                 <p>
                     Pokonałeś Nadzorcę kopalni!
                 </p>
-            
+
                 <p>
                     Uratowałeś okoliczną ludność przed
                     podłymi kreaturami z NAWIEDZONEJ KOPALNI.
                 </p>
-            
+
                 <p>
                     Wydostałeś się na powierzchnię.
                     Jesteś bohaterem!
                 </p>
+
+                <form method="post" action="{% url 'zakoncz_gre' %}">
+                    {% csrf_token %}
+                    <button type="submit">KONIEC GRY</button>
+                </form>
 
             {% endif %}
 

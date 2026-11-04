@@ -290,6 +290,7 @@ def atakuj(request):
 
     return redirect("kopalnia")
 
+
 @login_required
 @require_POST
 def idz_dalej(request):
@@ -306,44 +307,81 @@ def idz_dalej(request):
 
     wyprawa = request.session.get("wyprawa")
 
-    if not wyprawa or wyprawa.get("etap") != "korytarz":
+    if not wyprawa:
         return redirect("kopalnia")
 
-    # Sprawdzamy, czy postać uniknęła pułapki.
-    if czy_uniknie_zdarzenia(postac):
-        obrazenia = 0
-        komunikat = (
-            "Dzięki swojej przenikliwości dostrzegasz pułapkę "
-            "i bezpiecznie ją omijasz!"
-        )
-    else:
-        obrazenia = popraw_wynik_zdarzenia(postac, 25)
+    # ETAP 1 - URUCHOMIENIE PUŁAPKI
+    if wyprawa.get("etap") == "korytarz":
 
-        postac.hp = max(0, postac.hp - obrazenia)
+        if czy_uniknie_zdarzenia(postac):
+            komunikat = (
+                "Dzięki swojej przenikliwości dostrzegasz pułapkę "
+                "i bezpiecznie ją omijasz!"
+            )
+
+        else:
+            obrazenia = popraw_wynik_zdarzenia(postac, 25)
+
+            postac.hp = max(0, postac.hp - obrazenia)
+            postac.save()
+
+            komunikat = (
+                f"Uruchamiasz pułapkę! "
+                f"Otrzymujesz {obrazenia} obrażeń."
+            )
+
+        if postac.hp <= 0:
+            request.session["komunikat"] = (
+                komunikat + " Pułapka okazała się śmiertelna."
+            )
+            return redirect("porazka")
+
+        wyprawa["etap"] = "pulapka"
+        request.session["wyprawa"] = wyprawa
+
+        request.session["komunikat"] = komunikat
+
+        return redirect("kopalnia")
+
+    # ETAP 2 - PRZEJŚCIE DO BOSSA
+    if wyprawa.get("etap") == "pulapka":
+
+        wyprawa["etap"] = "boss"
+        wyprawa["boss_hp"] = 60
+
+        request.session["wyprawa"] = wyprawa
+
+        postac.lokacja = "Niższy poziom kopalni"
         postac.save()
 
-        komunikat = (
-            f"Uruchamiasz pułapkę! Otrzymujesz {obrazenia} obrażeń."
-        )
-
-    if postac.hp <= 0:
         request.session["komunikat"] = (
-            komunikat + " Pułapka okazała się śmiertelna."
+            "Schodzisz niżej. Na Twojej drodze staje boss!"
         )
-        return redirect("porazka")
 
-    wyprawa["etap"] = "boss"
-    wyprawa["boss_hp"] = 60
-    request.session["wyprawa"] = wyprawa
-
-    postac.lokacja = "Niższy poziom kopalni"
-    postac.save()
-
-    request.session["komunikat"] = (
-        komunikat + " Schodzisz niżej. Na Twojej drodze staje boss!"
-    )
+        return redirect("kopalnia")
 
     return redirect("kopalnia")
+
+
+@login_required
+@require_POST
+def zakoncz_gre(request):
+    postac = request.user.postacie.first()
+
+    if not postac:
+        return redirect("wybierz_postac")
+
+    wyprawa = request.session.get("wyprawa")
+
+    if not wyprawa or wyprawa.get("etap") != "wyjscie_z_kopalni":
+        return redirect("kopalnia")
+
+    request.session.pop("wyprawa", None)
+    request.session.pop("komunikat", None)
+
+    resetuj_postac(postac)
+
+    return redirect("wybierz_postac")
     
 @login_required
 def wyloguj(request):
