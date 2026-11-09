@@ -1,22 +1,331 @@
-<h1>NAWIEDZONA KOPALNIA</h1>
 
-<h2>Twoja postać</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<p>Imię: {{ postac.imie }}</p>
-<p>HP: {{ postac.hp }}</p>
-<p>Siła: {{ postac.sila }}</p>
-<p>Przymiot: {{ postac.przymiot }}</p>
+    <title>Twoja postać – Nawiedzona Kopalnia</title>
 
-{% if postac.w_kopalni %}
-    <p>Jesteś już w kopalni!</p>
-{% else %}
-    <form method="post" action="{% url 'wejsc_do_kopalni' %}">
-        {% csrf_token %}
-        <button type="submit">Wejdź do kopalni</button>
-    </form>
-{% endif %}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-<form method="post" action="{% url 'wyloguj' %}">
-    {% csrf_token %}
-    <button type="submit">WYLOGUJ</button>
-</form>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080909;
+            color: #e9d9b9;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* GŁÓWNA PLANSZA */
+        .scena {
+            position: relative;
+            width: 100%;
+            max-width: 1536px;
+            aspect-ratio: 1536 / 1024;
+            margin: 0 auto;
+
+            background-image: url("{% static 'gra/images/wybierz_postac_tlo.png' %}");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* WSPÓLNA NAKŁADKA */
+        .interfejs {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .interfejs img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* DYNAMICZNE STATYSTYKI */
+        .panel-gracza {
+            position: absolute;
+            left: 14%;
+            top: 29%;
+            width: 20%;
+            height: 17%;
+            z-index: 2;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3%;
+
+            color: #dedbd3;
+            text-shadow: 1px 2px 3px black;
+        }
+
+        .panel-gracza h2 {
+            margin: 0 0 3%;
+            color: #e4c994;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: clamp(9px, 1.4vw, 19px);
+        }
+
+        .statystyka {
+            margin: 0;
+            font-size: clamp(7px, 1vw, 14px);
+            line-height: 1.3;
+        }
+
+        .wartosc {
+            color: #e4c994;
+            font-weight: bold;
+        }
+
+        /* KARTA WYBRANEJ POSTACI */
+        .karta {
+            position: absolute;
+            left: 42%;
+            top: 25%;
+            width: 20%;
+            aspect-ratio: 3 / 4.15;
+            z-index: 3;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 7% 10% 8%;
+
+            color: #2c1c12;
+            text-align: center;
+
+            background: transparent
+                url("{% static 'gra/images/karta_postaci.png' %}")
+                center / 100% 100% no-repeat;
+        }
+
+        .imie {
+            height: 12%;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: clamp(12px, 1.3vw, 18px);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .portret {
+            display: block;
+            width: 100%;
+            height: 41%;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .przymiot {
+            position: relative;
+            z-index: 2;
+
+            height: 11%;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding-left: 8%;
+            font-size: clamp(10px, 1vw, 14px);
+            font-weight: bold;
+        }
+
+        .opis {
+            flex: 1;
+            min-height: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 3% 4%;
+
+            font-size: clamp(9px, 0.85vw, 12px);
+            line-height: 1.25;
+            overflow: hidden;
+        }
+
+        /* PRZYCISKI */
+        .przycisk-gry {
+            padding: 11px 22px;
+
+            color: #e9d9b9;
+            background: linear-gradient(
+                180deg,
+                #62452d,
+                #34231b,
+                #1c1512
+            );
+
+            border: 2px solid #b18b56;
+            border-radius: 5px;
+
+            font-family: inherit;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .przycisk-gry:hover {
+            background: #62452d;
+        }
+
+        .wejscie {
+            position: absolute;
+            left: 50%;
+            top: 80%;
+            transform: translateX(-50%);
+            z-index: 4;
+        }
+
+        .wylogowanie {
+            position: absolute;
+            right: 3%;
+            bottom: 5%;
+            z-index: 4;
+        }
+
+        /* TELEFONY */
+        @media (max-width: 600px) {
+            .panel-gracza h2 {
+                font-size: 7px;
+            }
+
+            .statystyka {
+                font-size: 5px;
+            }
+
+            .imie {
+                font-size: 8px;
+            }
+
+            .przymiot {
+                font-size: 7px;
+            }
+
+            .opis {
+                font-size: 6px;
+            }
+
+            .przycisk-gry {
+                padding: 5px 9px;
+                font-size: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="scena">
+
+        <!-- WSPÓLNA NAKŁADKA -->
+        <div class="interfejs">
+            <img
+                src="{% static 'gra/images/interfejs_gry.png' %}"
+                alt=""
+            >
+        </div>
+
+        <!-- STATYSTYKI BOHATERA -->
+        <section class="panel-gracza">
+            <h2>{{ postac.imie }}</h2>
+
+            <p class="statystyka">
+                ♥ HP:
+                <span class="wartosc">{{ postac.hp }}</span>
+            </p>
+
+            <p class="statystyka">
+                ⚔ Siła:
+                <span class="wartosc">{{ postac.sila }}</span>
+            </p>
+
+            <p class="statystyka">
+                ☽ Przymiot:
+                <span class="wartosc">{{ postac.przymiot }}</span>
+            </p>
+
+            <p class="statystyka">
+                ⌖ {{ postac.lokacja }}
+            </p>
+        </section>
+
+        <!-- KARTA WYBRANEJ POSTACI -->
+        <article class="karta">
+
+            <span class="imie">
+                {{ postac.imie }}
+            </span>
+
+            {% if portret %}
+                <img
+                    class="portret"
+                    src="{% static 'gra/images/' %}{{ portret }}"
+                    alt="Portret {{ postac.imie }}"
+                >
+            {% endif %}
+
+            <span class="przymiot">
+                {{ postac.przymiot }}
+            </span>
+
+            <span class="opis">
+                {{ postac.opis_przymiotu }}
+            </span>
+
+        </article>
+
+        <!-- WEJŚCIE DO KOPALNI -->
+        {% if postac.w_kopalni %}
+            <p class="wejscie">Jesteś już w kopalni!</p>
+        {% else %}
+            <form
+                class="wejscie"
+                method="post"
+                action="{% url 'wejsc_do_kopalni' %}"
+            >
+                {% csrf_token %}
+                <button class="przycisk-gry" type="submit">
+                    WEJDŹ DO KOPALNI
+                </button>
+            </form>
+        {% endif %}
+
+        <!-- WYLOGUJ -->
+        <form
+            class="wylogowanie"
+            method="post"
+            action="{% url 'wyloguj' %}"
+        >
+            {% csrf_token %}
+            <button class="przycisk-gry" type="submit">
+                WYLOGUJ
+            </button>
+        </form>
+
+    </main>
+
+</body>
+</html>

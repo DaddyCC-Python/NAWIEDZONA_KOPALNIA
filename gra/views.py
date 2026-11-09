@@ -14,6 +14,14 @@ from .mechanika import (
 )
 from .przeciwnicy import stworz_gornika_zombie, stworz_bossa
 
+PORTRETY_POSTACI = {
+    "Himmel": "himmel.png",
+    "Wojnar": "wojnar.png",
+    "Stachu": "stachu.png",
+    "Tosisława": "tosislawa.png",
+    "Jan": "jan.png",
+    "Martunia": "martunia.png",
+}
 
 @login_required
 def twoja_postac(request):
@@ -21,14 +29,18 @@ def twoja_postac(request):
 
     if not postac:
         return redirect("wybierz_postac")
+
     if postac.hp <= 0:
         return redirect("porazka")
-    
+
     if postac.w_kopalni:
         return redirect("kopalnia")
 
+    portret = PORTRETY_POSTACI.get(postac.imie)
+
     return render(request, "twoja_postac.html", {
-        "postac": postac
+        "postac": postac,
+        "portret": portret,
     })
 
 
@@ -139,8 +151,16 @@ def wybierz_postac(request):
 
     postacie = Postac.objects.all()
 
+    karty = []
+
+    for postac in postacie:
+        karty.append({
+            "postac": postac,
+            "portret": portrety.get(postac.imie, ""),
+        })
+
     return render(request, "wybierz_postac.html", {
-        "postacie": postacie
+        "karty": karty
     })
     
 def resetuj_postac(postac):

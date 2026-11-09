@@ -1,0 +1,42 @@
+
+/* Wspólne przyciski NAWIEDZONEJ KOPALNI */
+
+.przycisk-gry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+    min-height: 65px;
+    padding: 15px 35px;
+
+    background: transparent url("../images/przycisk_gry.png")
+        center / 100% 100% no-repeat;
+
+    border: none;
+    color: #e9d9b9;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.przycisk-gry:hover {
+    filter: brightness(1.25);
+    transform: translateY(-2px);
+}
+
+.przycisk-gry:active {
+    transform: translateY(1px);
+}
+
+.przycisk-gry:focus-visible {
+    outline: 2px solid #e9d9b9;
+    outline-offset: 3px;
+}

@@ -1,11 +1,240 @@
-<form method="post">
 
-    {% csrf_token %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {{ formularz.non_field_errors }}
+    <title>Logowanie – Nawiedzona Kopalnia</title>
 
-    {{ formularz }}
+    <!-- Wspólny styl przycisków -->
+    <link rel="stylesheet" href="{% static 'gra/css/style.css' %}">
 
-    <button type="submit">ZALOGUJ</button>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-</form>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080909;
+            color: #e5d5b5;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* Główna plansza */
+        .scena-logowania {
+            position: relative;
+            width: 100%;
+            max-width: 1536px;
+            min-height: 100vh;
+            margin: 0 auto;
+
+            background-image: url("{% static 'gra/images/logowanie_tlo.png' %}");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Przyciemnienie tła */
+        .scena-logowania::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.22);
+            pointer-events: none;
+        }
+
+        /* Logo */
+        .logo-gry {
+            position: relative;
+            z-index: 1;
+
+            margin: 45px 20px 30px;
+            text-align: center;
+
+            color: #d6b57c;
+            font-size: clamp(30px, 5vw, 66px);
+            font-weight: bold;
+            letter-spacing: 4px;
+
+            text-shadow:
+                3px 3px 3px #000,
+                0 0 14px #000,
+                0 0 25px #5c3217;
+        }
+
+        /* Kontener formularza */
+        .panel-logowania {
+            position: relative;
+            z-index: 1;
+
+            width: min(90%, 420px);
+            margin: 35px 20px 60px;
+            padding: 30px;
+
+            background: rgba(13, 11, 10, 0.88);
+
+            border: 3px solid #705037;
+            border-radius: 8px;
+
+            box-shadow:
+                0 0 0 2px #241710,
+                0 0 30px rgba(0, 0, 0, 0.9),
+                inset 0 0 22px rgba(0, 0, 0, 0.85);
+
+            text-align: center;
+        }
+
+        .panel-logowania h2 {
+            margin: 0 0 25px;
+            color: #d6b57c;
+            font-size: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Pola formularza Django */
+        .pole-formularza {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .pole-formularza label {
+            display: block;
+            margin-bottom: 8px;
+
+            color: #d7c3a2;
+            font-size: 15px;
+        }
+
+        .pole-formularza input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+
+            background: #171411;
+            color: #f0e3cb;
+
+            border: 1px solid #75553a;
+            border-radius: 4px;
+
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .pole-formularza input:focus {
+            outline: none;
+            border-color: #c59b61;
+            box-shadow: 0 0 8px rgba(197, 155, 97, 0.3);
+        }
+
+        /* Błędy logowania */
+        .bledy-formularza,
+        .blad-pola {
+            color: #e69a8c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .bledy-formularza ul,
+        .blad-pola ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        /* Przycisk z naszego wspólnego CSS */
+        .panel-logowania .przycisk-gry {
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        /* Informacja dla nowych graczy */
+        .informacja {
+            margin-top: 20px;
+            color: #a99b85;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .logo-gry {
+                margin-top: 35px;
+                letter-spacing: 2px;
+            }
+
+            .panel-logowania {
+                margin-top: 20px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="scena-logowania">
+
+        <h1 class="logo-gry">
+            NAWIEDZONA KOPALNIA
+        </h1>
+
+        <section class="panel-logowania">
+
+            <h2>Wejdź do gry</h2>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% if formularz.non_field_errors %}
+                    <div class="bledy-formularza">
+                        {{ formularz.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for pole in formularz %}
+
+                    <div class="pole-formularza">
+
+                        <label for="{{ pole.id_for_label }}">
+                            {{ pole.label }}
+                        </label>
+
+                        {{ pole }}
+
+                        {% if pole.errors %}
+                            <div class="blad-pola">
+                                {{ pole.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="przycisk-gry">
+                    ZALOGUJ
+                </button>
+
+            </form>
+
+            <p class="informacja">
+                Nie masz jeszcze konta?
+                Wpisz nową nazwę użytkownika i hasło,
+                aby rozpocząć przygodę.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,16 +1,297 @@
-<h1>WYBIERZ POSTAĆ</h1>
 
-<form method="post">
-    {% csrf_token %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {% for postac in postacie %}
-        <p>
-            <label>
-                <input type="radio" name="postac_id" value="{{ postac.id }}" required>
-                {{ postac.imie }} — HP: {{ postac.hp }}, Siła: {{ postac.sila }}, Przymiot: {{ postac.przymiot }}
-            </label>
+    <title>Wybierz postać – Nawiedzona Kopalnia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080909;
+            color: #e9d9b9;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* TŁO EKRANU WYBORU POSTACI */
+        .ekran-wyboru {
+            min-height: 100vh;
+            padding: 15px 24px 30px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("{% static 'gra/images/wybierz_postac_tlo.png' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* NAGŁÓWEK */
+        h1 {
+            margin: 0 0 5px;
+            text-align: center;
+            font-size: clamp(24px, 3vw, 40px);
+            color: #e4c994;
+            text-shadow: 3px 3px 6px black;
+        }
+
+        .podtytul {
+            text-align: center;
+            margin: 0 0 12px;
+            color: #d1b995;
+            font-size: 15px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        /* SIATKA KART */
+        .lista-kart {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px 20px;
+
+            max-width: 690px;
+            margin: 0 auto;
+        }
+
+        .formularz-karty {
+            margin: 0;
+            min-width: 0;
+        }
+
+        /* UNIWERSALNA KARTA POSTACI */
+        .karta {
+            position: relative;
+            isolation: isolate;
+
+            display: flex;
+            flex-direction: column;
+
+            width: 100%;
+            aspect-ratio: 3 / 4.15;
+
+            padding: 7% 10% 8%;
+            border: none;
+
+            cursor: pointer;
+            text-align: center;
+            color: #2c1c12;
+            font-family: inherit;
+
+            background: transparent
+                url("{% static 'gra/images/karta_postaci.png' %}")
+                center / 100% 100% no-repeat;
+
+            transition:
+                transform 0.2s ease,
+                filter 0.2s ease;
+        }
+
+        .karta:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.12);
+        }
+
+        .karta:focus-visible {
+            outline: 2px solid #e4c994;
+            outline-offset: 3px;
+        }
+
+        /* IMIĘ POSTACI */
+        .imie {
+            height: 12%;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: clamp(12px, 1.3vw, 18px);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* PORTRET POSTACI */
+        .portret {
+            position: relative;
+            z-index: 1;
+
+            display: block;
+            width: 100%;
+            height: 41%;
+            flex-shrink: 0;
+
+            object-fit: cover;
+            object-position: center;
+
+            border-radius: 3px;
+        }
+
+        /* PRZYMIOT POSTACI */
+        .przymiot {
+            position: relative;
+            z-index: 2;
+
+            height: 11%;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 0 0 8%;
+
+            font-size: clamp(10px, 1vw, 14px);
+            font-weight: bold;
+        }
+
+        /* OPIS PRZYMIOTU */
+        .opis {
+            flex: 1;
+            min-height: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 3% 4%;
+
+            font-size: clamp(9px, 0.85vw, 12px);
+            line-height: 1.25;
+            overflow: hidden;
+        }
+
+        /* TABLETY */
+        @media (max-width: 850px) {
+            .lista-kart {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 480px;
+            }
+
+            .imie {
+                font-size: 18px;
+            }
+
+            .przymiot {
+                font-size: 14px;
+            }
+
+            .opis {
+                font-size: 12px;
+            }
+        }
+
+        /* TELEFONY */
+        @media (max-width: 480px) {
+            .ekran-wyboru {
+                padding: 20px 12px 35px;
+                background-attachment: scroll;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .podtytul {
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+
+            .lista-kart {
+                grid-template-columns: 1fr;
+                max-width: 280px;
+                gap: 16px;
+            }
+
+            .imie {
+                font-size: 21px;
+            }
+
+            .przymiot {
+                font-size: 16px;
+            }
+
+            .opis {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="ekran-wyboru">
+
+        <h1>WYBIERZ POSTAĆ</h1>
+
+        <p class="podtytul">
+            Kto odważy się wkroczyć do Nawiedzonej Kopalni?
         </p>
-    {% endfor %}
 
-    <button type="submit">ROZPOCZNIJ GRĘ</button>
-</form>
+        <!-- KARTY POSTACI -->
+        <div class="lista-kart">
+
+            {% for karta in karty %}
+
+                <form
+                    class="formularz-karty"
+                    method="post"
+                    action="{% url 'wybierz_postac' %}"
+                >
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="karta"
+                        name="postac_id"
+                        value="{{ karta.postac.id }}"
+                        aria-label="Wybierz postać {{ karta.postac.imie }}"
+                    >
+
+                        <!-- IMIĘ -->
+                        <span class="imie">
+                            {{ karta.postac.imie }}
+                        </span>
+
+                        <!-- PORTRET -->
+                        {% if karta.portret %}
+                            <img
+                                class="portret"
+                                src="{% static 'gra/images/' %}{{ karta.portret }}"
+                                alt="Portret postaci {{ karta.postac.imie }}"
+                            >
+                        {% endif %}
+
+                        <!-- PRZYMIOT -->
+                        <span class="przymiot">
+                            {{ karta.postac.przymiot }}
+                        </span>
+
+                        <!-- OPIS PRZYMIOTU -->
+                        <span class="opis">
+                            {{ karta.postac.opis_przymiotu }}
+                        </span>
+
+                    </button>
+                </form>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
