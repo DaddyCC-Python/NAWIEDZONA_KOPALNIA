@@ -39,7 +39,7 @@
 .panel-gracza {
     position: absolute;
 
-    left: 19%;
+    left: 17%;
     top: 29%;
 
     width: 16%;
@@ -71,10 +71,17 @@
 
     font-size: clamp(15px, 1.6vw, 22px);
     line-height: 1.4;
+    white-space: nowrap;
 }
 
 /* Wartości statystyk */
 .wartosc {
     color: #e4c994;
     font-weight: bold;
+}
+
+/* Położenie lokacji bohatera */
+.lokacja {
+    position: relative;
+    left: -5px;
 }

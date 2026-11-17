@@ -116,7 +116,7 @@
             align-items: center;
             justify-content: center;
 
-            padding: 0;
+            padding: 0 0 0 12%;
             transform: translateY(3px);
 
             font-size: clamp(14px, 1.5vw, 20px);
@@ -217,8 +217,13 @@
                     </span>
                 </p>
 
-                <p class="statystyka">
-                    ⌖ {{ postac.lokacja }}
+                <p class="statystyka lokacja">
+                    ⌖
+                    {% if postac.lokacja %}
+                        {{ postac.lokacja }}
+                    {% else %}
+                        Przed kopalnią
+                    {% endif %}
                 </p>
 
             </section>
