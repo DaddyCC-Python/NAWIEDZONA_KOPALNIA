@@ -1,0 +1,80 @@
+
+/* =========================================
+   NAWIEDZONA KOPALNIA
+   WSPÓLNY INTERFEJS GRACZA (HUD)
+   ========================================= */
+
+/* Kontener całego interfejsu */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+    pointer-events: none;
+
+    transform: scale(0.65);
+    transform-origin: top left;
+}
+
+/* Grafika logo i ramki */
+.interfejs {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+.interfejs img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Dynamiczne statystyki bohatera */
+.panel-gracza {
+    position: absolute;
+
+    left: 19%;
+    top: 29%;
+
+    width: 16%;
+    height: 17%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3%;
+
+    color: #dedbd3;
+    text-shadow: 1px 2px 3px #000;
+}
+
+/* Imię bohatera */
+.panel-gracza h2 {
+    margin: 0 0 3%;
+
+    color: #e4c994;
+    text-align: center;
+    text-transform: uppercase;
+
+    font-size: clamp(18px, 2vw, 28px);
+}
+
+/* Statystyki */
+.statystyka {
+    margin: 0;
+
+    font-size: clamp(15px, 1.6vw, 22px);
+    line-height: 1.4;
+}
+
+/* Wartości statystyk */
+.wartosc {
+    color: #e4c994;
+    font-weight: bold;
+}

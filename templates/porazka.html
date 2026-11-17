@@ -6,7 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Porażka - Nawiedzona Kopalnia</title>
+    <title>Porażka – Nawiedzona Kopalnia</title>
+
+    <!-- WSPÓLNY WYGLĄD PRZYCISKÓW -->
+    <link rel="stylesheet" href="{% static 'gra/css/style.css' %}">
 
     <style>
         * {
@@ -16,56 +19,72 @@
         body {
             margin: 0;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             background-color: #080b10;
-            font-family: Georgia, serif;
+            font-family: Georgia, "Times New Roman", serif;
         }
 
+        /* GŁÓWNA PLANSZA PORAŻKI */
         .ekran-porazki {
             position: relative;
-            width: 100%;
-            max-width: 1536px;
+
+            width: min(100vw, 150vh, 1536px);
             aspect-ratio: 1536 / 1024;
+
+            margin: 0 auto;
+
             background-image: url("{% static 'gra/images/porazka.png' %}");
             background-size: 100% 100%;
             background-position: center;
             background-repeat: no-repeat;
+
+            overflow: hidden;
+            isolation: isolate;
         }
 
-        .przycisk-ponownie {
+        /* KOMUNIKAT O ŚMIERCI BOHATERA */
+        
+        .komunikat-porazki {
+            position: absolute;
+
+            left: 53%;
+            top: 36%;
+            width: 35%;
+
+            color: #e9d9b9;
+            text-align: center;
+            text-shadow: 2px 2px 5px #000;
+
+            font-size: clamp(14px, 1.7vw, 24px);
+            line-height: 1.4;
+        }
+
+
+        /* PRZYCISK NOWEJ WYPRAWY */
+        .formularz-ponownie {
             position: absolute;
             left: 64%;
-            top: 87%;
+            top: 84%;
             transform: translate(-50%, -50%);
-
-            padding: 14px 28px;
-            border: 2px solid #9b8060;
-            border-radius: 5px;
-
-            background: linear-gradient(#29231d, #090909);
-            color: #f1dfc3;
-
-            font-family: Georgia, serif;
-            font-size: clamp(14px, 2vw, 28px);
-            cursor: pointer;
-
-            box-shadow: 0 0 12px #000;
+            z-index: 2;
         }
 
-        .przycisk-ponownie:hover {
-            background: linear-gradient(#59432c, #21170f);
-            color: #fff;
+        .formularz-ponownie .przycisk-gry {
+            min-width: 240px;
+            min-height: 65px;
+            white-space: nowrap;
         }
 
+        /* TELEFONY */
         @media (max-width: 600px) {
-            .ekran-porazki {
-                width: 100%;
+            .komunikat-porazki {
+                font-size: 9px;
             }
 
-            .przycisk-ponownie {
-                padding: 6px 10px;
+            .formularz-ponownie .przycisk-gry {
+                min-width: 120px;
+                min-height: 35px;
+                padding: 5px 10px;
+                font-size: 8px;
             }
         }
     </style>
@@ -75,10 +94,23 @@
 
     <main class="ekran-porazki">
 
-        <form method="post" action="{% url 'nowa_wyprawa' %}">
+        <!-- KOMUNIKAT O PORAŻCE -->
+        {% if postac %}
+            <div class="komunikat-porazki">
+                {{ postac.imie }} poległ w Nawiedzonej Kopalni!
+            </div>
+        {% endif %}
+
+        <!-- ROZPOCZNIJ NOWĄ WYPRAWĘ -->
+        <form
+            class="formularz-ponownie"
+            method="post"
+            action="{% url 'nowa_wyprawa' %}"
+        >
             {% csrf_token %}
-            <button class="przycisk-ponownie" type="submit">
-                Rozpocznij nową wyprawę
+
+            <button class="przycisk-gry" type="submit">
+                SPRÓBUJ PONOWNIE
             </button>
         </form>
 

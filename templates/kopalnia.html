@@ -8,7 +8,8 @@
 
     <title>Nawiedzona Kopalnia</title>
 
-    <!-- Wspólny wygląd przycisków -->
+    <!-- WSPÓLNE ARKUSZE CSS -->
+    <link rel="stylesheet" href="{% static 'gra/css/interfejs.css' %}">
     <link rel="stylesheet" href="{% static 'gra/css/style.css' %}">
 
     <style>
@@ -25,11 +26,13 @@
         }
 
         /* GŁÓWNA SCENA */
+
         .scena-kopalni {
             position: relative;
-            width: 100%;
-            max-width: 1536px;
+
+            width: min(100vw, 150vh, 1536px);
             aspect-ratio: 1536 / 1024;
+
             margin: 0 auto;
 
             background-position: center;
@@ -59,91 +62,24 @@
             background-image: url("{% static 'gra/images/wyjscie.png' %}");
         }
 
-        /* WSPÓLNA NAKŁADKA GRAFICZNA */
-
-        .interfejs-gry {
-            position: absolute;
-            top: 1%;
-            left: 1%;
-
-            width: 39%;
-            aspect-ratio: 597 / 542;
-
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .interfejs-gry img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        /* PANEL STATYSTYK WEWNĄTRZ RAMKI */
-
-        .panel-gracza {
-            position: absolute;
-
-            left: 39%;
-            top: 55%;
-            width: 53%;
-            height: 38%;
-
-            z-index: 3;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 3%;
-
-            padding: 1%;
-            color: #dedbd3;
-            text-shadow: 1px 2px 3px #000;
-        }
-
-        .panel-gracza h2 {
-            margin: 0 0 4%;
-            color: #e4c994;
-
-            font-size: clamp(10px, 1.3vw, 19px);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-align: center;
-        }
-
-        .statystyka {
-            margin: 0;
-            font-size: clamp(8px, 0.95vw, 14px);
-            line-height: 1.3;
-            overflow-wrap: anywhere;
-        }
-
-        .wartosc {
-            color: #e4c994;
-            font-weight: bold;
-        }
-
-        .hp {
-            color: #e26c64;
-        }
-
-        /* PANEL WALKI */
+        /* PANEL WALKI I KOMUNIKATÓW */
 
         .panel-walki {
             position: absolute;
 
-            left: 48%;
-            top: 52%;
-            width: 34%;
+            left: 37%;
+            top: 32%;
+            width: 32%;
 
             z-index: 4;
+
             padding: 2%;
 
             text-align: center;
             color: #dedbd3;
 
             background: rgba(8, 9, 9, 0.86);
+
             border: 2px solid #71533c;
             border-radius: 6px;
 
@@ -154,6 +90,7 @@
 
         .panel-walki h2 {
             margin: 0 0 12px;
+
             color: #e4c994;
 
             font-size: clamp(13px, 1.8vw, 25px);
@@ -162,6 +99,7 @@
 
         .panel-walki p {
             margin: 8px 0;
+
             font-size: clamp(10px, 1.1vw, 16px);
             line-height: 1.45;
         }
@@ -171,8 +109,7 @@
             margin-bottom: 14px !important;
         }
 
-        /* PRZYCISKI */
-        /* Wygląd podstawowy pochodzi ze style.css */
+        /* ROZMIESZCZENIE PRZYCISKÓW */
 
         .panel-walki .przycisk-gry {
             margin-top: 14px;
@@ -183,8 +120,10 @@
 
         .obszar-wylogowania {
             position: absolute;
+
             right: 3%;
             bottom: 5%;
+
             z-index: 5;
             margin: 0;
         }
@@ -192,7 +131,6 @@
         .obszar-wylogowania .przycisk-wyloguj {
             min-width: 145px;
             min-height: 55px;
-            margin-top: 0;
             padding: 12px 25px;
             font-size: 13px;
         }
@@ -200,20 +138,10 @@
         /* MNIEJSZE EKRANY */
 
         @media (max-width: 600px) {
-            .panel-gracza h2 {
-                font-size: 7px;
-                letter-spacing: 0;
-                margin-bottom: 3%;
-            }
-
-            .statystyka {
-                font-size: 5px;
-                line-height: 1.2;
-            }
 
             .panel-walki {
                 left: 43%;
-                top: 49%;
+                top: 45%;
                 width: 48%;
                 padding: 2%;
             }
@@ -261,42 +189,45 @@
             etap-wyjscie
         {% endif %}">
 
-        <!-- NAKŁADKA Z LOGO I STATYSTYKAMI -->
+       
+<!-- WSPÓLNY INTERFEJS GRACZA -->
+<div class="hud">
 
-        <div class="interfejs-gry">
+    <!-- LOGO I RAMKA -->
+    <div class="interfejs">
+        <img
+            src="{% static 'gra/images/interfejs_gry.png' %}"
+            alt=""
+        >
+    </div>
 
-            <img
-                src="{% static 'gra/images/interfejs_gry.png' %}"
-                alt=""
-            >
+    <!-- STATYSTYKI BOHATERA -->
+    <section class="panel-gracza">
 
-            <section class="panel-gracza">
+        <h2>{{ postac.imie }}</h2>
 
-                <h2>{{ postac.imie }}</h2>
+        <p class="statystyka">
+            ♥ HP:
+            <span class="wartosc">{{ postac.hp }}</span>
+        </p>
 
-                <p class="statystyka">
-                    <span class="hp">♥</span>
-                    HP:
-                    <span class="wartosc">{{ postac.hp }}</span>
-                </p>
+        <p class="statystyka">
+            ⚔ Siła:
+            <span class="wartosc">{{ postac.sila }}</span>
+        </p>
 
-                <p class="statystyka">
-                    ⚔ Siła:
-                    <span class="wartosc">{{ postac.sila }}</span>
-                </p>
+        <p class="statystyka">
+            ☽ Przymiot:
+            <span class="wartosc">{{ postac.przymiot }}</span>
+        </p>
 
-                <p class="statystyka">
-                    ☽ Przymiot:
-                    <span class="wartosc">{{ postac.przymiot }}</span>
-                </p>
+        <p class="statystyka">
+            ⌖ {{ postac.lokacja }}
+        </p>
 
-                <p class="statystyka">
-                    ⌖ {{ postac.lokacja }}
-                </p>
+    </section>
 
-            </section>
-
-        </div>
+</div>
 
         <!-- PANEL WALKI I WYPRAWY -->
 
@@ -307,6 +238,8 @@
                     {{ komunikat }}
                 </p>
             {% endif %}
+
+            <!-- WALKA Z ZOMBIE -->
 
             {% if wyprawa.etap == "zombie" %}
 
@@ -325,6 +258,8 @@
                     </button>
                 </form>
 
+            <!-- KORYTARZ -->
+
             {% elif wyprawa.etap == "korytarz" %}
 
                 <h2>Droga wolna</h2>
@@ -339,6 +274,8 @@
                         IDŹ DALEJ
                     </button>
                 </form>
+
+            <!-- PUŁAPKA -->
 
             {% elif wyprawa.etap == "pulapka" %}
 
@@ -356,6 +293,8 @@
                     </button>
                 </form>
 
+            <!-- WALKA Z BOSSEM -->
+
             {% elif wyprawa.etap == "boss" %}
 
                 <h2>Nadzorca kopalni</h2>
@@ -372,6 +311,8 @@
                         ⚔ ATAKUJ
                     </button>
                 </form>
+
+            <!-- ZWYCIĘSTWO -->
 
             {% elif wyprawa.etap == "wyjscie_z_kopalni" %}
 

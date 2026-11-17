@@ -153,10 +153,12 @@ def wybierz_postac(request):
 
     karty = []
 
+
+
     for postac in postacie:
         karty.append({
             "postac": postac,
-            "portret": portrety.get(postac.imie, ""),
+            "portret": PORTRETY_POSTACI.get(postac.imie,"")
         })
 
     return render(request, "wybierz_postac.html", {
