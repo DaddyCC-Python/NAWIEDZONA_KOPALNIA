@@ -45,6 +45,7 @@
 
         /* TŁA POSZCZEGÓLNYCH ETAPÓW */
 
+        .etap-wejscie,
         .etap-zombie {
             background-image: url("{% static 'gra/images/kopalnia.png' %}");
         }
@@ -177,7 +178,9 @@
 <body>
 
     <main class="scena-kopalni
-        {% if wyprawa.etap == 'zombie' %}
+        {% if wyprawa.etap == 'wejscie' %}
+            etap-wejscie
+        {% elif wyprawa.etap == 'zombie' %}
             etap-zombie
         {% elif wyprawa.etap == 'korytarz' %}
             etap-korytarz
@@ -189,45 +192,45 @@
             etap-wyjscie
         {% endif %}">
 
-       
-<!-- WSPÓLNY INTERFEJS GRACZA -->
-<div class="hud">
+        <!-- WSPÓLNY INTERFEJS GRACZA -->
 
-    <!-- LOGO I RAMKA -->
-    <div class="interfejs">
-        <img
-            src="{% static 'gra/images/interfejs_gry.png' %}"
-            alt=""
-        >
-    </div>
+        <div class="hud">
 
-    <!-- STATYSTYKI BOHATERA -->
-    <section class="panel-gracza">
+            <!-- LOGO I RAMKA -->
+            <div class="interfejs">
+                <img
+                    src="{% static 'gra/images/interfejs_gry.png' %}"
+                    alt=""
+                >
+            </div>
 
-        <h2>{{ postac.imie }}</h2>
+            <!-- STATYSTYKI BOHATERA -->
+            <section class="panel-gracza">
 
-        <p class="statystyka">
-            ♥ HP:
-            <span class="wartosc">{{ postac.hp }}</span>
-        </p>
+                <h2>{{ postac.imie }}</h2>
 
-        <p class="statystyka">
-            ⚔ Siła:
-            <span class="wartosc">{{ postac.sila }}</span>
-        </p>
+                <p class="statystyka">
+                    ♥ HP:
+                    <span class="wartosc">{{ postac.hp }}</span>
+                </p>
 
-        <p class="statystyka">
-            ☽ Przymiot:
-            <span class="wartosc">{{ postac.przymiot }}</span>
-        </p>
+                <p class="statystyka">
+                    ⚔ Siła:
+                    <span class="wartosc">{{ postac.sila }}</span>
+                </p>
 
-        <p class="statystyka lokacja">
-            ⌖ {{ postac.lokacja }}
-        </p>
+                <p class="statystyka">
+                    ☽ Przymiot:
+                    <span class="wartosc">{{ postac.przymiot }}</span>
+                </p>
 
-    </section>
+                <p class="statystyka lokacja">
+                    ⌖ {{ postac.lokacja }}
+                </p>
 
-</div>
+            </section>
+
+        </div>
 
         <!-- PANEL WALKI I WYPRAWY -->
 
@@ -239,9 +242,32 @@
                 </p>
             {% endif %}
 
+            <!-- WEJŚCIE DO KOPALNI -->
+
+            {% if wyprawa.etap == "wejscie" %}
+
+                <h2>Wejście do kopalni</h2>
+
+                <p>
+                    Wkraczasz do opuszczonej kopalni.
+                    W ciemnościach czai się wiele niebezpieczeństw.
+                </p>
+
+                <p>
+                    Czy odważysz się ruszyć dalej?
+                </p>
+
+                <form method="post" action="{% url 'idz_dalej' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="przycisk-gry">
+                        IDŹ DALEJ
+                    </button>
+                </form>
+
             <!-- WALKA Z ZOMBIE -->
 
-            {% if wyprawa.etap == "zombie" %}
+            {% elif wyprawa.etap == "zombie" %}
 
                 <h2>Górnik zombie</h2>
 
