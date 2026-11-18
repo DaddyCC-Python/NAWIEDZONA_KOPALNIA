@@ -255,10 +255,7 @@ def atakuj(request):
             postac.lokacja = "Korytarz kopalni"
             postac.save()
     
-            request.session["komunikat"] = (
-                f"Pokonujesz przeciwnika: {przeciwnik.nazwa}! "
-                "Droga do korytarza jest wolna."
-            )
+            request.session.pop("komunikat", None)
     
             return redirect("kopalnia")
             
@@ -271,10 +268,7 @@ def atakuj(request):
             postac.lokacja = "Wyjscie"
             postac.save()
     
-            request.session["komunikat"] = (
-                f"Pokonujesz bossa, którym był obrzydliwy {przeciwnik.nazwa}! "
-                "Uratowales okoliczną ludność przed podłymi kreaturami z NAWIEDZONEJ KOPALNI. Jestes bohaterem! Koniec gry."
-            )
+            request.session.pop("komunikat", None)
 
         return redirect("kopalnia")
 
@@ -338,10 +332,7 @@ def idz_dalej(request):
         wyprawa["etap"] = "zombie"
         request.session["wyprawa"] = wyprawa
 
-        request.session["komunikat"] = (
-            "Z ciemności wyłania się górnik zombie! "
-            "Przygotuj się do walki!"
-        )
+        request.session.pop("komunikat", None)
 
         return redirect("kopalnia")
 
@@ -389,9 +380,7 @@ def idz_dalej(request):
         postac.lokacja = "Niższy poziom kopalni"
         postac.save()
 
-        request.session["komunikat"] = (
-            "Schodzisz niżej. Na Twojej drodze staje boss!"
-        )
+        request.session.pop("komunikat", None)
 
         return redirect("kopalnia")
 
