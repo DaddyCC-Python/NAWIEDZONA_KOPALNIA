@@ -83,7 +83,7 @@ def wejsc_do_kopalni(request):
     )
     if not postac.w_kopalni:
         request.session["wyprawa"] = {
-        "etap": "zombie",
+        "etap": "wejscie",
         "zombie_hp": 30,
     }
 
