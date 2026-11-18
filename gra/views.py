@@ -61,7 +61,7 @@ def kopalnia(request):
 
     if not wyprawa:
         wyprawa = {
-            "etap": "zombie",
+            "etap": "wejscie",
             "zombie_hp": 30,
         }
         request.session["wyprawa"] = wyprawa
@@ -330,6 +330,19 @@ def idz_dalej(request):
     wyprawa = request.session.get("wyprawa")
 
     if not wyprawa:
+        return redirect("kopalnia")
+        
+    # ETAP 0 - WEJŚCIE DO KOPALNI
+    if wyprawa.get("etap") == "wejscie":
+
+        wyprawa["etap"] = "zombie"
+        request.session["wyprawa"] = wyprawa
+
+        request.session["komunikat"] = (
+            "Z ciemności wyłania się górnik zombie! "
+            "Przygotuj się do walki!"
+        )
+
         return redirect("kopalnia")
 
     # ETAP 1 - URUCHOMIENIE PUŁAPKI
