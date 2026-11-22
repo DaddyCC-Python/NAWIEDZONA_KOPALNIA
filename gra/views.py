@@ -4,7 +4,7 @@ from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, get_user_model, logout
-from .models import Postac
+from .models import Postac, WzorzecPostaci
 from .mechanika import (
     oblicz_atak,
     oblicz_obrazenia,
@@ -134,44 +134,43 @@ def logowanie(request):
 
 @login_required
 def wybierz_postac(request):
+
+    if request.user.postacie.exists():
+        return redirect("twoja_postac")
+
     if request.method == "POST":
         postac_id = request.POST.get("postac_id")
 
-        try:
-            postac = Postac.objects.get(id=postac_id)
-        except (Postac.DoesNotExist, ValueError, TypeError):
-            return redirect("wybierz_postac")
+        wzorzec = get_object_or_404(
+            WzorzecPostaci,
+            id=postac_id
+        )
 
-        request.user.postacie.update(gracz=None)
-
-        postac.gracz = request.user
-        postac.save()
+        Postac.objects.create(
+            imie=wzorzec.imie,
+            hp=wzorzec.hp,
+            sila=wzorzec.sila,
+            przymiot=wzorzec.przymiot,
+            opis_przymiotu=wzorzec.opis_przymiotu,
+            gracz=request.user,
+        )
 
         return redirect("twoja_postac")
 
-    postacie = Postac.objects.all()
+    postacie = WzorzecPostaci.objects.all()
 
     karty = []
-
-
 
     for postac in postacie:
         karty.append({
             "postac": postac,
-            "portret": PORTRETY_POSTACI.get(postac.imie,"")
+            "portret": PORTRETY_POSTACI.get(postac.imie, "")
         })
 
     return render(request, "wybierz_postac.html", {
         "karty": karty
     })
-    
-def resetuj_postac(postac):
-    postac.hp = 100
-    postac.sila = 15
-    postac.w_kopalni = False
-    postac.lokacja = ""
-    postac.gracz = None
-    postac.save()
+
     
 @login_required
 def porazka(request):
@@ -198,11 +197,13 @@ def nowa_wyprawa(request):
 
     if postac.hp > 0:
         return redirect("twoja_postac")
-    
+
+    # Usuwamy postać gracza po porażce
+    postac.delete()
+
+    # Czyścimy dane poprzedniej wyprawy
     request.session.pop("wyprawa", None)
     request.session.pop("komunikat", None)
-
-    resetuj_postac(postac)
 
     return redirect("wybierz_postac")
     
@@ -400,10 +401,12 @@ def zakoncz_gre(request):
     if not wyprawa or wyprawa.get("etap") != "wyjscie_z_kopalni":
         return redirect("kopalnia")
 
+    # Usuwamy indywidualną postać gracza
+    postac.delete()
+
+    # Czyścimy dane zakończonej wyprawy
     request.session.pop("wyprawa", None)
     request.session.pop("komunikat", None)
-
-    resetuj_postac(postac)
 
     return redirect("wybierz_postac")
     
