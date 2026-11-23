@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db.models import F
 
-from .models import Postac, Umiejetnosc, PostacUmiejetnosc
+from .models import Postac, Umiejetnosc, PostacUmiejetnosc, WzorzecPostac
 
 
 @admin.action(description="Ulecz wybrane postacie")
@@ -55,3 +55,8 @@ class UmiejetnoscAdmin(admin.ModelAdmin):
     list_display = ["nazwa", "opis"]
     list_editable = ["opis"]
     
+@admin.register(WzorzecPostaci)
+class WzorzecPostaciAdmin(admin.ModelAdmin):
+    list_display = ("imie", "hp", "sila", "przymiot")
+    search_fields = ("imie", "przymiot")
+    ordering = ("imie",)
