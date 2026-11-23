@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db.models import F
 
-from .models import Postac, Umiejetnosc, PostacUmiejetnosc, WzorzecPostac
+from .models import Postac, Umiejetnosc, PostacUmiejetnosc, WzorzecPostaci
 
 
 @admin.action(description="Ulecz wybrane postacie")
