@@ -4,13 +4,15 @@ env/
 
 .venv/
 
-pycache/
+__pycache__/
 
 *.py[cod]
 
 *$py.class
 
 db.sqlite3
+
+db_backup_*.sqlite3
 
 *.log
 
